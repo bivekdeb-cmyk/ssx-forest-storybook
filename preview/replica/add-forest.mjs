@@ -11,7 +11,7 @@ const iframeJs = readdirSync(dir + '/assets').find((f) => /^iframe-.*\.js$/.test
 let js = readFileSync(`${dir}/assets/${iframeJs}`, 'utf8');
 const A = 'dynamicTitle:!0}}},initialGlobals:{brand:"sst",theme:"light",pointer:"auto"}';
 if (js.split(A).length !== 2) throw new Error('toolbar anchor not found exactly once in ' + iframeJs);
-js = js.replace(A, 'dynamicTitle:!0}},palette:{description:"Forest: the SSB dark palette from the UG page (shows with Brand SSB + Theme Dark)",toolbar:{title:"Palette",icon:"grow",items:[{value:"default",title:"Default"},{value:"forest",title:"Forest"}],dynamicTitle:!0}}},initialGlobals:{brand:"sst",theme:"light",pointer:"auto",palette:"default"}');
+js = js.replace(A, 'dynamicTitle:!0}},palette:{description:"Forest: the SSB dark palette from the UG page (shows with Brand SSB + Theme Dark)",toolbar:{title:"Palette",icon:"contrast",items:[{value:"default",title:"Default"},{value:"forest",title:"Forest"}],dynamicTitle:!0}}},initialGlobals:{brand:"sst",theme:"light",pointer:"auto",palette:"default"}');
 writeFileSync(`${dir}/assets/${iframeJs}`, js);
 
 // 2. Forest's CSS, and the switch

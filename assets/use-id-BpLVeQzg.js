@@ -1,0 +1,1 @@
+import{R as n,r as s}from"./iframe-DXbzFobU.js";const u=n[" useId ".trim().toString()];let e=0;function o(){const[t]=s.useState(()=>(e+=1,`ssx-${e}`));return t}const c=u??o;function d(t){const r=c();return t??r}export{d as u};

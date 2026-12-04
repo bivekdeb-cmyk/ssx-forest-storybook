@@ -1,0 +1,459 @@
+/* ─────────────────────────────────────────────────────────────────────────────────────────────────────
+   SSX design system: the Forest theme (SSB, dark only). GENERATED from tokens/ (forest.primitives.json,
+   forest.semantic.json, forest.type.json) the way tokens.generated.css is generated from the system's own
+   sources. Every colour matches what the UG page's V4 renders on localhost; the handoff doc gives the reasons.
+
+   Switch it on with all three attributes on <html> (not a section wrapper: menus, dropdowns, dialogs and
+   toasts render at the end of <body>, outside any section, and would fall back to SSB dark's greys):
+     <html data-brand="ssb" data-theme="dark" data-palette="forest">
+   A green band inside a Forest page:
+     <section data-palette="forest-band">
+   ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1. Font: one new family token, defined everywhere (only Forest's roles point at it) ───────────── */
+:root {
+  --font-family-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+/* ── 2. Forest: semantic set ssb-forest ──────────────────────────────────────────────────────────── */
+/* Two selectors: the Forest element itself, and any SSB dark island inside it. An island
+   (data-brand + data-theme on one element, e.g. a dark section, or Storybook's own story wrapper)
+   re-declares SSB dark's tokens and would cut Forest off; the second selector keeps it Forest.
+   A light island inside a Forest page stays light, on purpose. */
+[data-brand='ssb'][data-theme='dark'][data-palette='forest'],
+[data-palette='forest'] [data-brand='ssb'][data-theme='dark'] {
+  --accent1-border: #4e3300;
+  --accent1-content: #f4dd8b;
+  --accent1-on-solid: #171717;
+  --accent1-solid: #ffd500;
+  --accent1-surface: #1e0e00;
+  --accent2-border: #681500;
+  --accent2-content: #ff986c;
+  --accent2-on-solid: #ffffff;
+  --accent2-solid: #c74a00;
+  --accent2-surface: #2c0000;
+  --action-danger-bg: #d33b36;
+  --action-danger-bg-active: #d73f39;
+  --action-danger-bg-hover: #e74e46;
+  --action-danger-border-hover: #fb6157;
+  --action-danger-fg: #ffffff;
+  --action-disabled-bg: #112c1e;
+  --action-disabled-border: #b4e4c621;
+  --action-disabled-fg: #3d5546;
+  --action-neutral-bg-active: #0d1b13;
+  --action-neutral-bg-hover: #163626;
+  --action-neutral-border-hover: #b4e4c647;
+  --action-primary-bg: #edeae0;
+  --action-primary-bg-active: #76c496;
+  --action-primary-bg-hover: #76c496;
+  --action-primary-border-hover: #76c496;
+  --action-primary-fg: #08130d;
+  --action-secondary-bg: #00000000;
+  --action-secondary-bg-active: #edeae01f;
+  --action-secondary-bg-hover: #edeae014;
+  --action-secondary-border: #edeae066;
+  --action-secondary-border-hover: #edeae0b3;
+  --action-secondary-edge: #edeae066;
+  --action-secondary-edge-hover: #edeae0b3;
+  --action-secondary-fg: #edeae0;
+  --action-secondary-fill-hover: #edeae014;
+  --action-tertiary-bg: #00000000;
+  --action-tertiary-bg-active: #edeae01f;
+  --action-tertiary-bg-hover: #edeae014;
+  --action-tertiary-border-hover: #76c496;
+  --action-tertiary-fg: #76c496;
+  --border-brand: #76c496;
+  --border-control: #edeae066;
+  --border-control-hover: #edeae0b3;
+  --border-decorative: #b4e4c621;
+  --border-focus: #76c496;
+  --border-inert: #b4e4c647;
+  --border-raised: #b4e4c647;
+  --border-strong: #98a196;
+  --border-subtle: #b4e4c621;
+  --brand-tint-border: #bed9c9;
+  --brand-tint-content: #171717;
+  --brand-tint-surface: #e6f7ed;
+  --content-brand: #76c496;
+  --content-code: #edeae0;
+  --content-code-comment: #98a196;
+  --content-code-function: #ddaa6f;
+  --content-code-head: #b3b8ac;
+  --content-code-keyword: #77bfe8;
+  --content-code-number: #ff986c;
+  --content-code-string: #8ac584;
+  --content-disabled: #3d5546;
+  --content-eyebrow: #76c496;
+  --content-inverse: #08130d;
+  --content-inverse-secondary: #3d5546;
+  --content-link: #76c496;
+  --content-link-hover: #bfe8ce;
+  --content-link-inverse: #004a1e;
+  --content-link-inverse-hover: #002e17;
+  --content-link-on-brand-solid: #08130d;
+  --content-on-brand-solid: #08130d;
+  --content-on-image: #ffffff;
+  --content-primary: #edeae0;
+  --content-secondary: #b3b8ac;
+  --content-tertiary: #98a196;
+  --field-bg: #0c2116;
+  --field-bg-disabled: #112c1e;
+  --field-bg-hover: #112c1e;
+  --field-border: #edeae066;
+  --field-border-focus: #76c496;
+  --field-border-hover: #edeae0b3;
+  --field-content: #edeae0;
+  --field-placeholder: #98a196;
+  --glass-highlight: #ffffff;
+  --glass-on-image-surface: #ffffff24;
+  --glass-on-image-surface-active: #17171729;
+  --glass-on-image-surface-hover: #ffffff33;
+  --glass-surface: #163626c2;
+  --glass-surface-active: #163626eb;
+  --glass-surface-hover: #163626d6;
+  --on-image-action-bg-active: #c7dfcf;
+  --on-image-action-bg-hover: #e0efe5;
+  --on-image-action-fg: #171717;
+  --on-image-action-fg-hover: #171717;
+  --on-image-ink: #edeae0;
+  --on-image-ink-secondary: #edeae0cc;
+  --on-image-link: #ffffff;
+  --on-image-link-hover: #ffffff;
+  --on-image-wash-bg-active: #171717;
+  --on-image-wash-bg-hover: #616161;
+  --status-danger-border: #6e0107;
+  --status-danger-content: #ff978a;
+  --status-danger-icon: #ff978a;
+  --status-danger-on-solid: #ffffff;
+  --status-danger-solid: #d33b36;
+  --status-danger-surface: #2f0000;
+  --status-info-border: #003d5d;
+  --status-info-content: #77bfe8;
+  --status-info-icon: #77bfe8;
+  --status-info-on-solid: #ffffff;
+  --status-info-solid: #007bac;
+  --status-info-surface: #001426;
+  --status-success-border: #10440c;
+  --status-success-content: #8ac584;
+  --status-success-icon: #8ac584;
+  --status-success-on-solid: #ffffff;
+  --status-success-solid: #388331;
+  --status-success-surface: #001800;
+  --status-warning-border: #542d00;
+  --status-warning-content: #ddaa6f;
+  --status-warning-icon: #ddaa6f;
+  --status-warning-on-solid: #ffffff;
+  --status-warning-solid: #a46600;
+  --status-warning-surface: #210a00;
+  --surface-active: #163626;
+  --surface-brand-solid: #edeae0;
+  --surface-brand-subtle: #0a2416;
+  --surface-code: #0d1b13;
+  --surface-code-head: #112c1e;
+  --surface-default: #0c2116;
+  --surface-disabled: #112c1e;
+  --surface-hover: #112c1e;
+  --surface-image-scrim: #000000b8;
+  --surface-inverse: #edeae0;
+  --surface-inverse-sunken: #b3b8ac;
+  --surface-overlay-scrim: #000000b8;
+  --surface-page: #08130d;
+  --surface-raised: #0c2116;
+  --surface-raised-active: #163626;
+  --surface-raised-hover: #112c1e;
+  --surface-subtle: #0d1b13;
+  --surface-sunken: #08130d;
+  --surface-tray: #0c2116;
+
+  /* ── type (forest.type.json) ── */
+  color-scheme: dark;
+  font-synthesis-weight: none;
+  --type-hero-family: var(--font-family-serif);
+  --type-display-family: var(--font-family-serif);
+  --type-billboard-family: var(--font-family-serif);
+  --type-serif-variation: 'opsz' 56; /* one optical cut for every serif size, so titles match the hero */
+
+  /* no weight above 500 */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --type-label-weight: 500;
+
+  /* fluid from 390px to 1312px wide */
+  --type-hero-size: clamp(2.125rem, 1.543rem + 2.386vw, 3.5rem); /* 34 → 56 */
+  --type-hero-lh: 1.05;
+  --type-hero-tracking: -0.02em;
+  --type-hero-weight: 400;
+  --type-display-size: clamp(1.75rem, 1.327rem + 1.735vw, 2.75rem); /* 28 → 44 */
+  --type-display-lh: 1.12;
+  --type-display-tracking: -0.012em;
+  --type-display-weight: 370; /* font.weight.serifTitle (370) */
+  --type-billboard-sm-weight: 400;
+  --type-billboard-sm-lh: 1.05;
+  --type-billboard-sm-tracking: -0.02em;
+  --type-billboard-md-weight: 400;
+  --type-billboard-md-lh: 1.05;
+  --type-billboard-md-tracking: -0.02em;
+  --type-billboard-lg-weight: 400;
+  --type-billboard-lg-lh: 1.05;
+  --type-billboard-lg-tracking: -0.02em;
+  --type-billboard-xl-weight: 400;
+  --type-billboard-xl-lh: 1.05;
+  --type-billboard-xl-tracking: -0.02em;
+  --type-h1-weight: 500;
+  --type-h2-weight: 500;
+  --type-h3-size: clamp(1.0625rem, 1.036rem + 0.108vw, 1.125rem); /* 17 → 18 */
+  --type-h3-lh: 1.3;
+  --type-h3-weight: 500;
+  --type-body-lg-size: clamp(1rem, 0.947rem + 0.217vw, 1.125rem); /* 16 → 18 */
+  --type-body-lg-lh: 1.5;
+  --type-body-size: 0.9375rem; /* 15 */
+  --type-body-lh: 1.55;
+  --type-body-sm-size: 0.8125rem; /* 13 */
+  --type-body-sm-lh: 1.45;
+  --type-eyebrow-lh: 1.4;
+  --type-eyebrow-tracking: 0.1em;
+  --type-eyebrow-weight: 500;
+}
+
+/* Bold inside running text (<strong>, <b>, e.g. Storyblok rich text) is the browser's 700 by default:
+   medium in Forest, like every other weight. In the design system this belongs in base.css. */
+[data-brand='ssb'][data-theme='dark'][data-palette='forest'] :is(strong, b),
+[data-palette='forest'] [data-brand='ssb'][data-theme='dark'] :is(strong, b) {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ── 3. A green band inside a Forest page: semantic set ssb-forest-band ──────────────────────────── */
+/* The attribute is doubled so the band also wins when its element is itself an SSB dark island (same
+   specificity as section 2's second selector, and later). Don't nest a theme island inside a band. */
+[data-palette='forest'] [data-palette='forest-band'][data-palette='forest-band'] {
+  --accent1-border: #4e3300;
+  --accent1-content: #f4dd8b;
+  --accent1-on-solid: #171717;
+  --accent1-solid: #ffd500;
+  --accent1-surface: #1e0e00;
+  --accent2-border: #681500;
+  --accent2-content: #ff986c;
+  --accent2-on-solid: #ffffff;
+  --accent2-solid: #c74a00;
+  --accent2-surface: #2c0000;
+  --action-danger-bg: #d33b36;
+  --action-danger-bg-active: #d73f39;
+  --action-danger-bg-hover: #e74e46;
+  --action-danger-border-hover: #fb6157;
+  --action-danger-fg: #ffffff;
+  --action-disabled-bg: #112c1e;
+  --action-disabled-border: #b4e4c621;
+  --action-disabled-fg: #3d5546;
+  --action-neutral-bg-active: #0d1b13;
+  --action-neutral-bg-hover: #17442d;
+  --action-neutral-border-hover: #b4e4c647;
+  --action-primary-bg: #edeae0;
+  --action-primary-bg-active: #76c496;
+  --action-primary-bg-hover: #76c496;
+  --action-primary-border-hover: #76c496;
+  --action-primary-fg: #08130d;
+  --action-secondary-bg: #00000000;
+  --action-secondary-bg-active: #edeae01f;
+  --action-secondary-bg-hover: #edeae014;
+  --action-secondary-border: #edeae066;
+  --action-secondary-border-hover: #edeae0b3;
+  --action-secondary-edge: #edeae066;
+  --action-secondary-edge-hover: #edeae0b3;
+  --action-secondary-fg: #edeae0;
+  --action-secondary-fill-hover: #edeae014;
+  --action-tertiary-bg: #00000000;
+  --action-tertiary-bg-active: #edeae01f;
+  --action-tertiary-bg-hover: #edeae014;
+  --action-tertiary-border-hover: #76c496;
+  --action-tertiary-fg: #76c496;
+  --border-brand: #76c496;
+  --border-control: #edeae066;
+  --border-control-hover: #edeae0b3;
+  --border-decorative: #b4e4c62b;
+  --border-focus: #76c496;
+  --border-inert: #b4e4c647;
+  --border-raised: #b4e4c647;
+  --border-strong: #98a196;
+  --border-subtle: #b4e4c62b;
+  --brand-tint-border: #bed9c9;
+  --brand-tint-content: #171717;
+  --brand-tint-surface: #e6f7ed;
+  --content-brand: #76c496;
+  --content-code: #edeae0;
+  --content-code-comment: #98a196;
+  --content-code-function: #ddaa6f;
+  --content-code-head: #b3b8ac;
+  --content-code-keyword: #77bfe8;
+  --content-code-number: #ff986c;
+  --content-code-string: #8ac584;
+  --content-disabled: #3d5546;
+  --content-eyebrow: #76c496;
+  --content-inverse: #08130d;
+  --content-inverse-secondary: #3d5546;
+  --content-link: #76c496;
+  --content-link-hover: #bfe8ce;
+  --content-link-inverse: #004a1e;
+  --content-link-inverse-hover: #002e17;
+  --content-link-on-brand-solid: #08130d;
+  --content-on-brand-solid: #08130d;
+  --content-on-image: #ffffff;
+  --content-primary: #edeae0;
+  --content-secondary: #b3b8ac;
+  --content-tertiary: #98a196;
+  --field-bg: #0e3320;
+  --field-bg-disabled: #112c1e;
+  --field-bg-hover: #123b26;
+  --field-border: #edeae066;
+  --field-border-focus: #76c496;
+  --field-border-hover: #edeae0b3;
+  --field-content: #edeae0;
+  --field-placeholder: #98a196;
+  --glass-highlight: #ffffff;
+  --glass-on-image-surface: #ffffff24;
+  --glass-on-image-surface-active: #17171729;
+  --glass-on-image-surface-hover: #ffffff33;
+  --glass-surface: #163626c2;
+  --glass-surface-active: #163626eb;
+  --glass-surface-hover: #163626d6;
+  --on-image-action-bg-active: #c7dfcf;
+  --on-image-action-bg-hover: #e0efe5;
+  --on-image-action-fg: #171717;
+  --on-image-action-fg-hover: #171717;
+  --on-image-ink: #edeae0;
+  --on-image-ink-secondary: #edeae0cc;
+  --on-image-link: #ffffff;
+  --on-image-link-hover: #ffffff;
+  --on-image-wash-bg-active: #171717;
+  --on-image-wash-bg-hover: #616161;
+  --status-danger-border: #6e0107;
+  --status-danger-content: #ff978a;
+  --status-danger-icon: #ff978a;
+  --status-danger-on-solid: #ffffff;
+  --status-danger-solid: #d33b36;
+  --status-danger-surface: #2f0000;
+  --status-info-border: #003d5d;
+  --status-info-content: #77bfe8;
+  --status-info-icon: #77bfe8;
+  --status-info-on-solid: #ffffff;
+  --status-info-solid: #007bac;
+  --status-info-surface: #001426;
+  --status-success-border: #10440c;
+  --status-success-content: #8ac584;
+  --status-success-icon: #8ac584;
+  --status-success-on-solid: #ffffff;
+  --status-success-solid: #388331;
+  --status-success-surface: #001800;
+  --status-warning-border: #542d00;
+  --status-warning-content: #ddaa6f;
+  --status-warning-icon: #ddaa6f;
+  --status-warning-on-solid: #ffffff;
+  --status-warning-solid: #a46600;
+  --status-warning-surface: #210a00;
+  --surface-active: #17442d;
+  --surface-brand-solid: #edeae0;
+  --surface-brand-subtle: #0a2416;
+  --surface-code: #0d1b13;
+  --surface-code-head: #112c1e;
+  --surface-default: #0e3320;
+  --surface-disabled: #123b26;
+  --surface-hover: #123b26;
+  --surface-image-scrim: #000000b8;
+  --surface-inverse: #edeae0;
+  --surface-inverse-sunken: #b3b8ac;
+  --surface-overlay-scrim: #000000b8;
+  --surface-page: #0a2416;
+  --surface-raised: #0e3320;
+  --surface-raised-active: #17442d;
+  --surface-raised-hover: #123b26;
+  --surface-subtle: #0a2416;
+  --surface-sunken: #0a2416;
+  --surface-tray: #0e3320;
+  background-color: var(--surface-page);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────────────────────────
+   The code changes Forest needs in ssx-ui, besides tokens. Four, all additive: in SST and SSB every one
+   resolves to exactly what renders today.
+     1. Type: the type utilities set size, line height, tracking and weight, but not the face. Add the face
+        and the optical size to type-hero, type-display and type-billboard-*; and let Heading's display size
+        take it (Heading's base recipe has font-sans, which would otherwise win in the Tailwind build).
+     2. Colours: two new semantic colours (content.eyebrow, content.tertiary) mapped to utilities, and
+        CardEyebrow / Heading's eyebrow on content.eyebrow.
+     3. Button: the secondary variant's outline and hover fill on three new tokens, instead of border-current.
+     4. base.css: bold inside running text capped at the medium weight in Forest (see forest.css).
+
+   Below each change, the same thing in plain CSS for the Storybook stand-in (forest.styles.ts). Every plain
+   rule is scoped to [data-palette='forest'], so it does nothing anywhere else, even when the stylesheet stays
+   on the page after a Forest story.
+   ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1. Type ───────────────────────────────────────────────────────────────────────────────────────────
+   theme.css, the six utilities: add two lines each (all other lines unchanged):
+     @utility type-hero {
+       font-family: var(--type-hero-family, var(--font-family-sans));
+       font-variation-settings: var(--type-serif-variation, normal);
+       …
+     }
+     the same with --type-display-family on type-display, and --type-billboard-family on type-billboard-sm,
+     -md, -lg and -xl.
+   Heading.tsx: its base recipe has `font-sans`, a single-property utility that sorts AFTER the type-*
+   utilities in the Tailwind build, so it would beat the new font-family. Either drop `font-sans` from
+   headingVariants' base (base.css already sets the body to --font-family-sans), or add "font-family" to cn's
+   conflict group for type-hero, type-display and type-billboard-* (and update cn.test.ts). Then check in the
+   built CSS that a <Heading size="display"> computes font-family from --type-display-family.
+   Only Forest sets the three -family tokens and --type-serif-variation, so elsewhere the fallbacks give
+   today's sans and no variation. */
+[data-palette='forest'] .type-hero {
+  font-family: var(--type-hero-family, var(--font-family-sans));
+  font-variation-settings: var(--type-serif-variation, normal);
+}
+[data-palette='forest'] .type-display {
+  font-family: var(--type-display-family, var(--font-family-sans));
+  font-variation-settings: var(--type-serif-variation, normal);
+}
+[data-palette='forest'] :is(.type-billboard-sm, .type-billboard-md, .type-billboard-lg, .type-billboard-xl) {
+  font-family: var(--type-billboard-family, var(--font-family-sans));
+  font-variation-settings: var(--type-serif-variation, normal);
+}
+
+/* ── 2. Two new semantic colours: content.eyebrow and content.tertiary ─────────────────────────────────
+   Both are new names in every semantic set: the four existing themes and Forest's two. In the four
+   existing themes they alias the same primitive as content.secondary (neutral.light.11 / neutral.dark.11),
+   so nothing changes there; in Forest, content.eyebrow is the accent and content.tertiary is V4's third ink.
+     theme.css, in @theme inline:
+       --color-content-eyebrow: var(--content-eyebrow);
+       --color-content-tertiary: var(--content-tertiary);
+     CardEyebrow and Heading's eyebrow size: text-content-secondary → text-content-eyebrow
+     (their on-image and disabled colours stay as they are; they come later in the recipe and still win). */
+[data-palette='forest'] :is([data-slot='card-eyebrow'], [data-slot='heading'].type-eyebrow):not([data-surface-ink] *, :disabled *, [aria-disabled='true'] *) {
+  color: var(--content-eyebrow, var(--content-secondary));
+}
+
+/* ── 3. Secondary button: outline and hover fill on tokens ─────────────────────────────────────────────
+   Button.tsx, the secondary variant, today: "border-current bg-action-secondary text-action-secondary-fg"
+   (the outline is the label colour; on hover the fill stays bg-action-secondary). Change:
+     1. "border-current"  →  "border-action-secondary-edge"
+     2. add  "idle:hover:border-action-secondary-edge-hover idle:hover:bg-action-secondary-fill-hover"
+     3. add, for a button over a photo (the recipe has no on-image border rule today; its outline is
+        border-current following the on-image ink):
+          "in-data-[surface-ink]:border-current in-data-[surface-ink]:idle:hover:border-current
+           in-data-[surface-ink]:idle:hover:bg-transparent"
+        (these sort after the idle:hover rules at equal specificity, so they win; the well and ButtonGroup
+        rules also still sort after and win; checked in a Tailwind 4.3 compile)
+     4. theme.css, in @theme inline:
+          --color-action-secondary-edge: var(--action-secondary-edge);
+          --color-action-secondary-edge-hover: var(--action-secondary-edge-hover);
+          --color-action-secondary-fill-hover: var(--action-secondary-fill-hover);
+   In the four existing themes: edge and edgeHover alias the same primitive as action.secondary.fg
+   (neutral.light.12 / neutral.dark.12) and fillHover the same as action.secondary.bg (neutral.light.1 /
+   neutral.dark.3), so the outline, the hover and the fill are exactly today's. In Forest: V4's outline, the
+   first ink at 40%, 70% hovered, with an 8% fill. */
+[data-palette='forest'] [data-slot='button'][data-variant='secondary']:not(:disabled, [data-loading], [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon']):is(:hover, :active)) {
+  border-color: var(--action-secondary-edge, currentColor);
+}
+@media (hover: hover) {
+  [data-palette='forest'] [data-slot='button'][data-variant='secondary']:not(:disabled, [data-loading], [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon'])):hover {
+    border-color: var(--action-secondary-edge-hover, currentColor);
+    background-color: var(--action-secondary-fill-hover, var(--action-secondary-bg));
+  }
+}

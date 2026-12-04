@@ -30,6 +30,29 @@ async function get(path) {
 for (const q of queue) seen.add(q);
 let i = 0; const workers = Array.from({ length: 12 }, async () => { while (i < queue.length) { const p = queue[i++]; try { await get(p); } catch (e) { failed.push(`ERR ${p} ${e.message}`); } } });
 await Promise.all(workers);
-console.log(`fetched ${seen.size - failed.length} files, ${failed.length} failed`);
+
+// Second pass: built code often names its images, videos and fonts by bare filename (Vite's
+// new URL('name-HASH.jpg', import.meta.url)), with no folder in front. Collect every such name from the
+// code and fetch it from assets/ (then sb-common-assets/) if it is not here yet.
+import { readdirSync, readFileSync } from 'node:fs';
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+const have = new Set(walk(outDir).map((f) => f.slice(outDir.length + 1)));
+const bare = new Set();
+for (const f of walk(outDir).filter((x) => /\.(js|mjs|css|html)$/.test(x))) {
+  for (const m of readFileSync(f, 'utf8').matchAll(/["'`(/]([A-Za-z0-9_.\-]+\.(?:png|jpe?g|webp|avif|gif|svg|mp4|webm|woff2?|ttf|otf|ico))(?=["'`)?#])/g)) bare.add(m[1]);
+}
+let extra = 0; const missing = [];
+for (const name of bare) {
+  if ([...have].some((h) => h.endsWith('/' + name) || h === name)) continue;
+  let got = false;
+  for (const dir of ['assets', 'sb-common-assets', '']) {
+    const path = (dir ? dir + '/' : '') + name;
+    const res = await fetch(base.replace(/\/$/, '') + '/' + path);
+    if (res.ok) { const file = outDir + '/' + path; mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, Buffer.from(await res.arrayBuffer())); extra++; got = true; break; }
+  }
+  if (!got) missing.push(name);
+}
+console.log(`second pass: ${bare.size} asset names in the code, ${extra} fetched, ${missing.length} not on the server (names in library code, not files): ${missing.slice(0, 8).join(', ')}`);
+console.log(`fetched ${seen.size - failed.length + extra} files, ${failed.length} failed`);
 console.log(failed.filter((f) => !f.startsWith('404')).slice(0, 20).join('\n'));
 console.log('404s:', failed.filter((f) => f.startsWith('404')).length, failed.filter((f) => f.startsWith('404')).slice(0, 15).join(' | '));

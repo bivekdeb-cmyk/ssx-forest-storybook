@@ -65,21 +65,15 @@ import {
   TabsTrigger,
   Text,
 } from '../index';
-import { forestCss } from './forest.styles'; // delete once Forest is in the token build
+import { ensureForestCss } from './forest.styles'; // delete once Forest is in the token build
 
 /* ── Forest on <html> for the length of a story ─────────────────────────────────────────────────── */
 const ATTRS = { brand: 'ssb', theme: 'dark', palette: 'forest' } as const;
-const SERIF =
-  'https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,200..900&display=swap';
 
 function ForestFrame({ children }: { children: React.ReactNode }) {
   const [on, setOn] = React.useState(false);
   React.useLayoutEffect(() => {
-    // Forest's CSS, once per page (delete once Forest is in the token build)
-    if (!document.getElementById('ssx-forest-css')) {
-      const style = Object.assign(document.createElement('style'), { id: 'ssx-forest-css', textContent: forestCss });
-      document.head.appendChild(style);
-    }
+    ensureForestCss(); // delete once Forest is in the token build
     const html = document.documentElement;
     const before = Object.fromEntries(Object.keys(ATTRS).map((k) => [k, html.dataset[k]]));
     Object.assign(html.dataset, ATTRS);
@@ -93,18 +87,14 @@ function ForestFrame({ children }: { children: React.ReactNode }) {
       document.body.style.background = '';
     };
   }, []);
-  // the serif, until the design system's fonts.css ships it
-  React.useEffect(() => {
-    if (document.querySelector(`link[href="${SERIF}"]`)) return;
-    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: SERIF });
-    document.head.appendChild(link);
-  }, []);
   // the repo's preview decorator already wraps each story in a padded div on --surface-page
   return on ? <>{children}</> : null;
 }
 
 const meta = {
   title: 'Foundations/Forest',
+  // No generated docs page: it would mount all five stories at once, and each sets <html> for itself.
+  tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
   // Forest is SSB dark only: pin the toolbar so the story never renders on another brand or theme.
   // `palette` keeps the Palette toolbar item (preview-palette.tsx) from switching Forest back off.
@@ -344,56 +334,53 @@ export const Typography: Story = {
 };
 
 /** The core colour tokens, each with the value it resolves to. */
-export const Colours: Story = {
-  render: () => {
-    const tokens = [
-      'surface-page',
-      'surface-subtle',
-      'surface-default',
-      'surface-hover',
-      'surface-active',
-      'surface-brand-subtle',
-      'surface-brand-solid',
-      'content-primary',
-      'content-secondary',
-      'content-brand',
-      'content-eyebrow',
-      'border-subtle',
-      'border-raised',
-      'border-control',
-      'border-focus',
-      'action-primary-bg',
-      'action-primary-bg-hover',
-      'action-primary-bg-active',
-      'action-primary-fg',
-      'field-placeholder',
-    ];
-    const [values, setValues] = React.useState<Record<string, string>>({});
-    React.useEffect(() => {
-      const cs = getComputedStyle(document.documentElement);
-      setValues(Object.fromEntries(tokens.map((t) => [t, cs.getPropertyValue(`--${t}`).trim()])));
-    }, []);
-    return (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16, maxWidth: 960 }}>
-        {tokens.map((t) => (
-          <div key={t} style={{ display: 'grid', gap: 8 }}>
-            <div
-              style={{
-                height: 56,
-                borderRadius: 8,
-                background: `var(--${t})`,
-                border: '1px solid var(--border-raised)',
-              }}
-            />
-            <span className="type-body-sm" style={{ color: 'var(--content-primary)' }}>
-              {t}
-            </span>
-            <span className="type-caption" style={{ color: 'var(--content-secondary)', fontFamily: 'var(--font-family-mono)' }}>
-              {values[t] || '…'}
-            </span>
-          </div>
-        ))}
-      </div>
-    );
-  },
-};
+const COLOUR_TOKENS = [
+  'surface-page',
+  'surface-subtle',
+  'surface-default',
+  'surface-hover',
+  'surface-active',
+  'surface-brand-subtle',
+  'surface-brand-solid',
+  'content-primary',
+  'content-secondary',
+  'content-tertiary',
+  'content-brand',
+  'content-eyebrow',
+  'border-subtle',
+  'border-raised',
+  'border-control',
+  'border-focus',
+  'action-primary-bg',
+  'action-primary-bg-hover',
+  'action-primary-fg',
+  'action-secondary-edge',
+  'action-secondary-edge-hover',
+  'action-secondary-fill-hover',
+  'field-placeholder',
+] as const;
+
+function ColourSwatches() {
+  const [values, setValues] = React.useState<Record<string, string>>({});
+  React.useEffect(() => {
+    const cs = getComputedStyle(document.documentElement);
+    setValues(Object.fromEntries(COLOUR_TOKENS.map((t) => [t, cs.getPropertyValue(`--${t}`).trim()])));
+  }, []);
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16, maxWidth: 960 }}>
+      {COLOUR_TOKENS.map((t) => (
+        <div key={t} style={{ display: 'grid', gap: 8 }}>
+          <div style={{ height: 56, borderRadius: 8, background: `var(--${t})`, border: '1px solid var(--border-raised)' }} />
+          <span className="type-body-sm" style={{ color: 'var(--content-primary)' }}>
+            {t}
+          </span>
+          <span className="type-caption" style={{ color: 'var(--content-secondary)', fontFamily: 'var(--font-family-mono)' }}>
+            {values[t] || '…'}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const Colours: Story = { render: () => <ColourSwatches /> };

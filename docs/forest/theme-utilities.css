@@ -36,7 +36,7 @@
 }
 
 /* ── Two new semantic colours: content.eyebrow and content.tertiary ─────────────────────────────────
-   Both are new names in all five semantic sets (forest.semantic.json). In sst-light, sst-dark, ssb-light
+   Both are new names in every semantic set: the four existing themes and Forest's two (forest.semantic.json). In sst-light, sst-dark, ssb-light
    and ssb-dark they alias the same primitive as content.secondary, so nothing changes there; in Forest,
    content.eyebrow is the accent (V4 sets every eyebrow mint) and content.tertiary is V4's third ink.
      1. theme.css, in @theme inline:

@@ -1,6 +1,6 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Forest's semantic colour sets: two more theme keys beside sst-light, sst-dark, ssb-light and ssb-dark in the generated semantic file. Same names as every other theme (plus content.tertiary and content.eyebrow, new in all five), only the alias targets change. ssb-forest is the page; ssb-forest-band is a green band inside a Forest page. Only Forest's own reasons are written here (FOREST: / NEW TOKEN); every other token keeps ssb-dark's description in the generated file.",
+  "$description": "Forest's semantic colour sets: two more theme keys beside sst-light, sst-dark, ssb-light and ssb-dark in the generated semantic file. Same names as every other theme (plus five new names: content.tertiary, content.eyebrow, action.secondary.edge, action.secondary.edgeHover and action.secondary.fillHover, which are new in every theme set and alias today's values in sst-light, sst-dark, ssb-light and ssb-dark), only the alias targets change. ssb-forest is the page; ssb-forest-band is a green band inside a Forest page. Only Forest's own reasons are written here (FOREST: / NEW TOKEN); every other token keeps ssb-dark's description in the generated file.",
   "semantic": {
     "$type": "color",
     "ssb-forest": {

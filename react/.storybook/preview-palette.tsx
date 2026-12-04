@@ -13,6 +13,7 @@
 // React in scope: the design system compiles JSX the classic way (React.createElement, for React 16)
 import * as React from 'react';
 import type { Decorator } from '@storybook/react-vite';
+import { ensureForestCss } from '../src/foundations/forest.styles'; // delete once Forest is in the token build
 
 export const paletteGlobalType = {
   palette: {
@@ -33,8 +34,10 @@ export const paletteInitialGlobals = { palette: 'default' };
 function PaletteOnHtml({ on, children }: { on: boolean; children: React.ReactNode }) {
   React.useEffect(() => {
     const html = document.documentElement;
-    if (on) html.dataset.palette = 'forest';
-    else delete html.dataset.palette;
+    if (on) {
+      ensureForestCss(); // delete once Forest is in the token build
+      html.dataset.palette = 'forest';
+    } else delete html.dataset.palette;
   }, [on]);
   return <>{children}</>;
 }

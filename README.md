@@ -1,43 +1,71 @@
-# SSX · Forest theme Storybook
+# SSX · Forest theme
 
-The Forest theme (SSB, dark only) on the SSX design system's components (`@kishanscaler/ssx-ui` 0.8.0
-from npm), as a Storybook for review before Forest goes into the design system itself.
+Forest is a theme for the SSX design system (`@kishanscaler/ssx-ui`). It is SSB's brand, dark only. It
+reproduces the reviewed V4 UG landing page exactly: every colour, the serif headlines, the type sizes.
 
-- **Foundations / Forest**: Overview (every common component), Green band, Overlays (dropdown, menu,
-  dialog), Typography and Colours.
-- **Toolbar**: Brand and Theme as in the design system's Storybook, plus **Palette: Default / Forest**.
-  Forest only applies with Brand SSB and Theme dark.
+Review it here, no login needed:
+**https://bivekdeb-cmyk.github.io/ssx-forest-storybook/**
 
-## The files that go into the design system
+Open **Foundations / Forest**: Overview, Green band, Overlays, Typography and Colours. The toolbar's
+**Palette: Default / Forest** item shows Forest when Brand is SSB and Theme is dark.
 
-Forest is authored the way the system's own themes are: DTCG token sources, a colour ramp plus a semantic
-set that aliases it, generated to CSS.
+## Layout
 
-| File here | Goes to |
-| --- | --- |
-| `tokens/forest.primitives.json` | the colour primitives: the `forest.dark` ramp and its named see-through steps |
-| `tokens/forest.semantic.json` | two more theme keys (`ssb-forest`, `ssb-forest-band`) in the generated semantic file; same names as every theme, plus 5 new ones listed in it |
-| `tokens/forest.type.json` | Forest's type roles, in the system's mobile/desktop format, with V4's departures as declared exceptions |
-| `tokens/forest-vs-ssb-dark.tsv` | every token whose alias differs from ssb-dark |
-| `src/foundations/forest.css` | what the build should emit for Forest (generated from `tokens/`) |
-| `src/foundations/theme-utilities.css` | the three small code changes (type utilities, two colour utilities and the eyebrow, the secondary button) |
-| `src/foundations/Forest.stories.tsx` | `react/src/foundations/Forest.stories.tsx` |
-| `.storybook/preview-palette.tsx` | merged into `react/.storybook/preview.tsx` |
+The folders mirror the ssx-ui repo, so each file can be copied in by its path. Every file below is new in
+ssx-ui, so copying by path cannot conflict.
 
-Every colour matches what the reviewed V4 page renders, and the system's own 70 contrast pairings for SSB dark
-pass on Forest and on the green band.
+| File here | Where it goes in ssx-ui | Copy in? |
+| --- | --- | --- |
+| `react/src/foundations/Forest.stories.tsx` | same path | Yes |
+| `react/src/foundations/forest.styles.ts` | same path (generated CSS string; delete after stage 2) | Yes |
+| `react/.storybook/preview-palette.tsx` | same path; optionally merged into `react/.storybook/preview.tsx` | Yes |
+| `tokens/forest/forest.primitives.json` | source for the colour primitives (`color.forest.dark.*`) | Yes |
+| `tokens/forest/forest.semantic.json` | source for two new theme keys, `ssb-forest` and `ssb-forest-band` | Yes |
+| `tokens/forest/forest.type.json` | Forest's type roles and declared exceptions | Yes |
+| `tokens/forest/forest-vs-ssb-dark.tsv` | every token whose alias differs from `ssb-dark` | Yes |
+| `docs/forest/forest.css` | what the build should emit for Forest | Yes |
+| `docs/forest/theme-utilities.css` | the code changes Forest needs, each explained | Yes |
+| `docs/forest/build-forest-styles.mjs` | regenerates `forest.styles.ts` from the two CSS files (delete after stage 2) | Yes |
+| `docs/forest/HANDOFF.md` | the full procedure | Yes |
+| `README.md` | nothing (this file) | No |
+| `preview/` | nothing (the standalone review Storybook) | No |
 
-Switch Forest on with `<html data-brand="ssb" data-theme="dark" data-palette="forest">`; a green band is
-`data-palette="forest-band"` on a section.
+## Bring it into ssx-ui
 
-## Run it
+In the ssx-ui repo. Do not `git merge` this repo: `README.md` and `preview/` would conflict or pollute.
+Check out the files by path instead:
 
 ```bash
-npm install
-npm run storybook        # http://localhost:6006
-npm run build-storybook  # static site in storybook-static/
+git remote add forest https://github.com/bivekdeb-cmyk/ssx-forest-storybook.git
+git fetch forest
+git checkout -b feat/forest-theme
+git checkout forest/main -- react/src/foundations/Forest.stories.tsx react/src/foundations/forest.styles.ts react/.storybook/preview-palette.tsx tokens/forest docs/forest
 ```
 
-The hosted copy is the built site on the `gh-pages` branch, served by GitHub Pages. To update it, build and
-push `storybook-static/` to that branch. On Vercel, import the repo with the Storybook preset (build
-`npm run build-storybook`, output `storybook-static`).
+That is stage 1: Storybook shows Foundations / Forest straight away. Stage 2 makes Forest part of the
+token build and the package. The full procedure, the checks and what not to do:
+[`docs/forest/HANDOFF.md`](docs/forest/HANDOFF.md).
+
+## Using Forest on a page
+
+```html
+<html data-brand="ssb" data-theme="dark" data-palette="forest">
+```
+
+Always on `<html>`, never on a section wrapper: menus, dropdowns and dialogs render at the end of
+`<body>` and would miss it. A green band is `data-palette="forest-band"` on a section.
+
+## Run the preview
+
+`preview/` builds the review site from the same files, against the published package (0.8.0 from npm).
+
+```bash
+node docs/forest/build-forest-styles.mjs   # only if docs/forest/*.css changed: regenerates forest.styles.ts
+cd preview
+npm ci
+npm run storybook                      # http://localhost:6006
+npm run build-storybook                # static site in preview/storybook-static
+```
+
+To update the live site, publish `preview/storybook-static` to the `gh-pages` branch. GitHub Pages
+serves that branch.

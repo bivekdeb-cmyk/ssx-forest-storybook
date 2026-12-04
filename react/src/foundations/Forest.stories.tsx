@@ -12,8 +12,10 @@
  * wrapper: dropdowns, menus and dialogs render at the end of <body> and would miss a wrapper. The decorator
  * below does that for each story and puts <html> back when you leave it.
  *
- * Until Forest's tokens are in the token build, the two CSS files from the handoff load here; once
- * tokens.css carries Forest and theme.css carries the utility change, delete both imports.
+ * Until Forest is in the token build, the story injects Forest's CSS itself (forest.styles.ts, generated
+ * from docs/forest/). It is a TypeScript string rather than a .css import, so this file compiles under any
+ * tsconfig and needs nothing else in the repo. Once tokens.generated.css carries Forest and theme.css the
+ * utility changes, delete forest.styles.ts and the two lines marked below.
  */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 // React in scope: the design system compiles JSX the classic way (React.createElement, for React 16)
@@ -63,8 +65,7 @@ import {
   TabsTrigger,
   Text,
 } from '../index';
-import './forest.css'; // delete once Forest is in tokens.css
-import './theme-utilities.css'; // delete once theme.css has the utility change
+import { forestCss } from './forest.styles'; // delete once Forest is in the token build
 
 /* ── Forest on <html> for the length of a story ─────────────────────────────────────────────────── */
 const ATTRS = { brand: 'ssb', theme: 'dark', palette: 'forest' } as const;
@@ -74,6 +75,11 @@ const SERIF =
 function ForestFrame({ children }: { children: React.ReactNode }) {
   const [on, setOn] = React.useState(false);
   React.useLayoutEffect(() => {
+    // Forest's CSS, once per page (delete once Forest is in the token build)
+    if (!document.getElementById('ssx-forest-css')) {
+      const style = Object.assign(document.createElement('style'), { id: 'ssx-forest-css', textContent: forestCss });
+      document.head.appendChild(style);
+    }
     const html = document.documentElement;
     const before = Object.fromEntries(Object.keys(ATTRS).map((k) => [k, html.dataset[k]]));
     Object.assign(html.dataset, ATTRS);

@@ -6,7 +6,7 @@ import '@kishanscaler/ssx-ui/fonts.css';
 import './billboard.css';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import * as React from 'react';
-import { paletteGlobalType, paletteInitialGlobals, withPalette } from './preview-palette';
+import { paletteGlobalType, paletteInitialGlobals, withPalette } from '../../react/.storybook/preview-palette';
 
 const withBrandTheme: Decorator = (Story, ctx) => {
   const { brand = 'ssb', theme = 'dark' } = ctx.globals as Record<string, string>;

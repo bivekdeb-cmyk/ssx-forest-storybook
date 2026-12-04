@@ -1,11 +1,14 @@
 /* ─────────────────────────────────────────────────────────────────────────────────────────────────────
-   The one code change Forest needs in the design system, besides tokens: the type utilities in
-   src/styles/theme.css set size, line height, tracking and weight, but not the face. Add two lines to six
-   utilities so the hero, section titles and figures can take the serif. Only Forest sets the new
-   tokens; everywhere else they fall back to today's sans and no variation, so nothing else changes.
+   The code changes Forest needs in the design system, besides tokens. Three, all additive: in SST and
+   SSB every one resolves to exactly what renders today.
+     1. Type: the type utilities in src/styles/theme.css set size, line height, tracking and weight, but
+        not the face. Two lines on six utilities let the hero, section titles and figures take the serif.
+     2. Colours: two new semantic colours (content.eyebrow, content.tertiary) mapped to utilities, and
+        CardEyebrow / Heading's eyebrow on content.eyebrow.
+     3. Button: the secondary variant's outline and hover on three new tokens, instead of border-current.
 
-   Below: the six utilities as they become (unchanged lines kept for context; the new lines are marked).
-   In the plain-CSS check these are written as classes; in theme.css they stay `@utility type-…`.
+   Below: each change, and the same thing in plain CSS for the check page and the review Storybook.
+   In theme.css the type utilities stay `@utility type-…`; here they are written as classes.
    ───────────────────────────────────────────────────────────────────────────────────────────────────── */
 
 .type-hero {
@@ -32,14 +35,41 @@
   font-variation-settings: var(--type-serif-variation, normal); /* new */
 }
 
-/* ── Eyebrows ──────────────────────────────────────────────────────────────────────────────────────
-   V4 sets every eyebrow (section kickers, card eyebrows, labels) in the accent. The design system's
-   CardEyebrow and Heading size="eyebrow" use text-content-secondary. Change:
-     1. theme.css, in @theme inline:  --color-content-eyebrow: var(--content-eyebrow, var(--content-secondary));
+/* ── Two new semantic colours: content.eyebrow and content.tertiary ─────────────────────────────────
+   Both are new names in all five semantic sets (forest.semantic.json). In sst-light, sst-dark, ssb-light
+   and ssb-dark they alias the same primitive as content.secondary, so nothing changes there; in Forest,
+   content.eyebrow is the accent (V4 sets every eyebrow mint) and content.tertiary is V4's third ink.
+     1. theme.css, in @theme inline:
+          --color-content-eyebrow: var(--content-eyebrow, var(--content-secondary));
+          --color-content-tertiary: var(--content-tertiary, var(--content-secondary));
+        (the fallbacks only matter until generate_semantic.py emits the two names in every theme)
      2. CardEyebrow and Heading's eyebrow size: text-content-secondary → text-content-eyebrow
-   Only Forest defines --content-eyebrow, so every other theme keeps its grey eyebrows.
-   The rule below does the same thing in plain CSS, for the check page. */
+   The rule below does step 2 in plain CSS, for the check page and the review Storybook. */
 [data-slot='card-eyebrow'],
 [data-slot='heading'].type-eyebrow {
   color: var(--content-eyebrow, var(--content-secondary));
+}
+
+/* ── Secondary button: outline and hover on tokens ──────────────────────────────────────────────────
+   Button.tsx, the secondary variant, today: "border-current bg-action-secondary text-action-secondary-fg"
+   (the outline is the label colour, and there is no fill on hover). Change:
+     1. "border-current"  →  "border-action-secondary-edge"
+     2. add  "idle:hover:border-action-secondary-edge-hover idle:hover:bg-action-secondary-fill-hover"
+        (keep every existing well / button-group / on-image rule as it is; they come after and still win)
+     3. theme.css, in @theme inline:
+          --color-action-secondary-edge: var(--action-secondary-edge, currentColor);
+          --color-action-secondary-edge-hover: var(--action-secondary-edge-hover, currentColor);
+          --color-action-secondary-fill-hover: var(--action-secondary-fill-hover, transparent);
+   In sst-light, sst-dark, ssb-light and ssb-dark the three tokens alias action.secondary.fg, action.secondary.fg
+   and color.transparent: the outline stays the label colour and there is still no hover fill. In Forest they
+   are V4's outline: the first ink at 40%, 70% hovered, with an 8% fill.
+   The rules below do the same in plain CSS. They leave alone what the component already styles its own
+   way: focus, invalid and disabled edges, a button in a ButtonGroup (the seam), a button over a photo
+   (data-surface-ink), and the icon well's hover. */
+[data-slot='button'][data-variant='secondary']:not(:disabled, [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *) {
+  border-color: var(--action-secondary-edge, currentColor);
+}
+[data-slot='button'][data-variant='secondary']:not(:disabled, [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon'])):hover {
+  border-color: var(--action-secondary-edge-hover, currentColor);
+  background-color: var(--action-secondary-fill-hover, transparent);
 }

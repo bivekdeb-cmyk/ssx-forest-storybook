@@ -1,135 +1,173 @@
 /* ─────────────────────────────────────────────────────────────────────────────────────────────────────
-   SSX design system: the Forest theme (SSB, dark only)
-   Source: the UG page's V4 design. Every value below is final; the handoff doc gives the reasons.
+   SSX design system: the Forest theme (SSB, dark only). GENERATED from tokens/ (forest.primitives.json,
+   forest.semantic.json, forest.type.json) the way tokens.generated.css is generated from the system's own
+   sources. Every colour matches what the UG page's V4 renders on localhost; the handoff doc gives the reasons.
 
    Switch it on with all three attributes on <html> (not a section wrapper: menus, dropdowns, dialogs and
    toasts render at the end of <body>, outside any section, and would fall back to SSB dark's greys):
      <html data-brand="ssb" data-theme="dark" data-palette="forest">
    A green band inside a Forest page:
      <section data-palette="forest-band">
-
-   Tokens not listed here keep SSB dark's values (accents, status colours, danger, shadows, glass on image).
-   In the design system this becomes token JSON (tokens/*.json) → scripts/build.py → tokens.css; this file
-   is the same values as plain CSS, ready to load after the design system's styles.
    ───────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-/* ── 1. Font: one new family token, defined everywhere (only Forest's roles point at it). The roles'
-   new face and variation tokens are set only in Forest; elsewhere the utilities fall back to today's
-   sans and no variation (theme-utilities.css). ─────────────────────────────────────────────────────── */
+/* ── 1. Font: one new family token, defined everywhere (only Forest's roles point at it) ───────────── */
 :root {
   --font-family-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 }
 
-/* ── 2. Forest ───────────────────────────────────────────────────────────────────────────────────── */
+/* ── 2. Forest: semantic set ssb-forest ──────────────────────────────────────────────────────────── */
 /* Two selectors: the Forest element itself, and any SSB dark island inside it. An island
    (data-brand + data-theme on one element, e.g. a dark section, or Storybook's own story wrapper)
    re-declares SSB dark's tokens and would cut Forest off; the second selector keeps it Forest.
    A light island inside a Forest page stays light, on purpose. */
 [data-brand='ssb'][data-theme='dark'][data-palette='forest'],
 [data-palette='forest'] [data-brand='ssb'][data-theme='dark'] {
-  color-scheme: dark;
-  font-synthesis-weight: none;
-
-  /* surfaces */
-  --surface-page: #08130d;
-  --surface-sunken: #08130d;
-  --surface-subtle: #0d1b13;
-  --surface-default: #0c2116;
-  --surface-tray: #0c2116;
-  --surface-raised: #0c2116;
-  --surface-hover: #112c1e;
-  --surface-raised-hover: #112c1e;
-  --surface-disabled: #112c1e;
-  --surface-active: #163626;
-  --surface-raised-active: #163626;
-  --surface-brand-subtle: #0a2416;
-  --surface-brand-solid: #edeae0;
-  --surface-inverse: #edeae0;
-  --surface-inverse-sunken: #b3b8ac;
-  --surface-code: #0d1b13;
-  --surface-code-head: #112c1e;
-  --surface-image-scrim: #050d08b8;
-  --surface-overlay-scrim: #050d08b8;
-
-  /* text */
-  --content-primary: #edeae0;
-  --content-secondary: #b3b8ac;
-  --content-brand: #76c496;
-  --content-eyebrow: #76c496; /* new token: every eyebrow and kicker in the accent (theme-utilities.css) */
-  --content-link: #76c496;
-  --content-link-hover: #bfe8ce;
-  --content-disabled: #3d5546;
-  --content-inverse: #08130d;
-  --content-inverse-secondary: #3d5546;
-  --content-on-brand-solid: #08130d;
-  --content-link-on-brand-solid: #08130d;
-  --content-on-image: #edeae0;
-  --content-code: #edeae0;
-  --content-code-head: #b3b8ac;
-  --content-code-comment: #98a196;
-
-  /* borders: hairlines are V4's green-leaning ink at low alpha; controls stay opaque (3:1) */
-  --border-subtle: #b4e4c621;
-  --border-decorative: #b4e4c621;
-  --border-raised: #b4e4c647;
-  --border-inert: #b4e4c647;
-  --border-control: #6f8a79;
-  --border-control-hover: #98a196;
-  --border-strong: #98a196;
-  --border-brand: #76c496;
-  --border-focus: #76c496;
-
-  /* primary button: an off-white pill, mint on hover, a deeper mint pressed */
-  --action-primary-bg: #edeae0;
-  --action-primary-bg-hover: #76c496;
-  --action-primary-bg-active: #5fb283;
-  --action-primary-border-hover: #76c496;
-  --action-primary-fg: #08130d;
-
-  /* secondary and tertiary buttons */
-  --action-secondary-bg: #0c2116;
-  --action-secondary-bg-hover: #123b26;
-  --action-secondary-bg-active: #08130d;
-  --action-secondary-border: #6f8a79;
-  --action-secondary-border-hover: #76c496;
-  --action-secondary-fg: #edeae0;
-  --action-tertiary-bg-hover: #123b26;
-  --action-tertiary-bg-active: #08130d;
-  --action-tertiary-border-hover: #76c496;
-  --action-tertiary-fg: #76c496;
-
-  /* neutral and disabled actions */
-  --action-neutral-bg-hover: #163626;
-  --action-neutral-bg-active: #0d1b13;
-  --action-neutral-border-hover: #b4e4c647;
+  --accent1-border: #4e3300;
+  --accent1-content: #f4dd8b;
+  --accent1-on-solid: #171717;
+  --accent1-solid: #ffd500;
+  --accent1-surface: #1e0e00;
+  --accent2-border: #681500;
+  --accent2-content: #ff986c;
+  --accent2-on-solid: #ffffff;
+  --accent2-solid: #c74a00;
+  --accent2-surface: #2c0000;
+  --action-danger-bg: #d33b36;
+  --action-danger-bg-active: #d73f39;
+  --action-danger-bg-hover: #e74e46;
+  --action-danger-border-hover: #fb6157;
+  --action-danger-fg: #ffffff;
   --action-disabled-bg: #112c1e;
   --action-disabled-border: #b4e4c621;
   --action-disabled-fg: #3d5546;
-
-  /* form fields */
+  --action-neutral-bg-active: #0d1b13;
+  --action-neutral-bg-hover: #163626;
+  --action-neutral-border-hover: #b4e4c647;
+  --action-primary-bg: #edeae0;
+  --action-primary-bg-active: #76c496;
+  --action-primary-bg-hover: #76c496;
+  --action-primary-border-hover: #76c496;
+  --action-primary-fg: #08130d;
+  --action-secondary-bg: #00000000;
+  --action-secondary-bg-active: #edeae01f;
+  --action-secondary-bg-hover: #edeae014;
+  --action-secondary-border: #edeae066;
+  --action-secondary-border-hover: #edeae0b3;
+  --action-secondary-edge: #edeae066;
+  --action-secondary-edge-hover: #edeae0b3;
+  --action-secondary-fg: #edeae0;
+  --action-secondary-fill-hover: #edeae014;
+  --action-tertiary-bg: #00000000;
+  --action-tertiary-bg-active: #edeae01f;
+  --action-tertiary-bg-hover: #edeae014;
+  --action-tertiary-border-hover: #76c496;
+  --action-tertiary-fg: #76c496;
+  --border-brand: #76c496;
+  --border-control: #edeae066;
+  --border-control-hover: #edeae0b3;
+  --border-decorative: #b4e4c621;
+  --border-focus: #76c496;
+  --border-inert: #b4e4c647;
+  --border-raised: #b4e4c647;
+  --border-strong: #98a196;
+  --border-subtle: #b4e4c621;
+  --brand-tint-border: #bed9c9;
+  --brand-tint-content: #171717;
+  --brand-tint-surface: #e6f7ed;
+  --content-brand: #76c496;
+  --content-code: #edeae0;
+  --content-code-comment: #98a196;
+  --content-code-function: #ddaa6f;
+  --content-code-head: #b3b8ac;
+  --content-code-keyword: #77bfe8;
+  --content-code-number: #ff986c;
+  --content-code-string: #8ac584;
+  --content-disabled: #3d5546;
+  --content-eyebrow: #76c496;
+  --content-inverse: #08130d;
+  --content-inverse-secondary: #3d5546;
+  --content-link: #76c496;
+  --content-link-hover: #bfe8ce;
+  --content-link-inverse: #004a1e;
+  --content-link-inverse-hover: #002e17;
+  --content-link-on-brand-solid: #08130d;
+  --content-on-brand-solid: #08130d;
+  --content-on-image: #ffffff;
+  --content-primary: #edeae0;
+  --content-secondary: #b3b8ac;
+  --content-tertiary: #98a196;
   --field-bg: #0c2116;
-  --field-bg-hover: #112c1e;
   --field-bg-disabled: #112c1e;
-  --field-border: #6f8a79;
-  --field-border-hover: #98a196;
+  --field-bg-hover: #112c1e;
+  --field-border: #edeae066;
   --field-border-focus: #76c496;
+  --field-border-hover: #edeae0b3;
   --field-content: #edeae0;
   --field-placeholder: #98a196;
-
-  /* glass (menus and buttons over the page; glass over photos keeps SSB dark's) */
+  --glass-highlight: #ffffff;
+  --glass-on-image-surface: #ffffff24;
+  --glass-on-image-surface-active: #17171729;
+  --glass-on-image-surface-hover: #ffffff33;
   --glass-surface: #163626c2;
-  --glass-surface-hover: #163626d6;
   --glass-surface-active: #163626eb;
-
-  /* over photos */
+  --glass-surface-hover: #163626d6;
+  --on-image-action-bg-active: #c7dfcf;
+  --on-image-action-bg-hover: #e0efe5;
+  --on-image-action-fg: #171717;
+  --on-image-action-fg-hover: #171717;
   --on-image-ink: #edeae0;
   --on-image-ink-secondary: #edeae0cc;
-  --on-image-link: #edeae0;
+  --on-image-link: #ffffff;
   --on-image-link-hover: #ffffff;
-  --on-image-action-fg: #08130d;
-  --on-image-action-fg-hover: #08130d;
+  --on-image-wash-bg-active: #171717;
+  --on-image-wash-bg-hover: #616161;
+  --status-danger-border: #6e0107;
+  --status-danger-content: #ff978a;
+  --status-danger-icon: #ff978a;
+  --status-danger-on-solid: #ffffff;
+  --status-danger-solid: #d33b36;
+  --status-danger-surface: #2f0000;
+  --status-info-border: #003d5d;
+  --status-info-content: #77bfe8;
+  --status-info-icon: #77bfe8;
+  --status-info-on-solid: #ffffff;
+  --status-info-solid: #007bac;
+  --status-info-surface: #001426;
+  --status-success-border: #10440c;
+  --status-success-content: #8ac584;
+  --status-success-icon: #8ac584;
+  --status-success-on-solid: #ffffff;
+  --status-success-solid: #388331;
+  --status-success-surface: #001800;
+  --status-warning-border: #542d00;
+  --status-warning-content: #ddaa6f;
+  --status-warning-icon: #ddaa6f;
+  --status-warning-on-solid: #ffffff;
+  --status-warning-solid: #a46600;
+  --status-warning-surface: #210a00;
+  --surface-active: #163626;
+  --surface-brand-solid: #edeae0;
+  --surface-brand-subtle: #0a2416;
+  --surface-code: #0d1b13;
+  --surface-code-head: #112c1e;
+  --surface-default: #0c2116;
+  --surface-disabled: #112c1e;
+  --surface-hover: #112c1e;
+  --surface-image-scrim: #000000b8;
+  --surface-inverse: #edeae0;
+  --surface-inverse-sunken: #b3b8ac;
+  --surface-overlay-scrim: #000000b8;
+  --surface-page: #08130d;
+  --surface-raised: #0c2116;
+  --surface-raised-active: #163626;
+  --surface-raised-hover: #112c1e;
+  --surface-subtle: #0d1b13;
+  --surface-sunken: #08130d;
+  --surface-tray: #0c2116;
 
-  /* ── type ── */
+  /* ── type (forest.type.json) ── */
+  color-scheme: dark;
+  font-synthesis-weight: none;
   --type-hero-family: var(--font-family-serif);
   --type-display-family: var(--font-family-serif);
   --type-billboard-family: var(--font-family-serif);
@@ -152,16 +190,16 @@
   --type-display-tracking: -0.012em;
   --type-display-weight: 370;
   --type-billboard-sm-weight: 400;
-  --type-billboard-md-weight: 400;
-  --type-billboard-lg-weight: 400;
-  --type-billboard-xl-weight: 400;
   --type-billboard-sm-lh: 1.05;
-  --type-billboard-md-lh: 1.05;
-  --type-billboard-lg-lh: 1.05;
-  --type-billboard-xl-lh: 1.05;
   --type-billboard-sm-tracking: -0.02em;
+  --type-billboard-md-weight: 400;
+  --type-billboard-md-lh: 1.05;
   --type-billboard-md-tracking: -0.02em;
+  --type-billboard-lg-weight: 400;
+  --type-billboard-lg-lh: 1.05;
   --type-billboard-lg-tracking: -0.02em;
+  --type-billboard-xl-weight: 400;
+  --type-billboard-xl-lh: 1.05;
   --type-billboard-xl-tracking: -0.02em;
   --type-h1-weight: 500;
   --type-h2-weight: 500;
@@ -185,28 +223,151 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* ── 3. A green band inside a Forest page: the same tokens, a step greener ───────────────────────── */
+/* ── 3. A green band inside a Forest page: semantic set ssb-forest-band ──────────────────────────── */
+/* The attribute is doubled so the band also wins when its element is itself an SSB dark island (same
+   specificity as section 2's second selector, and later). Don't nest a theme island inside a band. */
 [data-palette='forest'] [data-palette='forest-band'][data-palette='forest-band'] {
-  /* attribute doubled: the band also wins when its element is itself an SSB dark island (same
-     specificity as section 2's second selector, and later). Don't nest a theme island in a band. */
-  --surface-page: #0a2416;
-  --surface-sunken: #0a2416;
-  --surface-subtle: #0a2416;
-  --surface-default: #0e3320;
-  --surface-tray: #0e3320;
-  --surface-raised: #0e3320;
-  --surface-hover: #123b26;
-  --surface-raised-hover: #123b26;
-  --surface-disabled: #123b26;
-  --surface-active: #17442d;
-  --surface-raised-active: #17442d;
-  --border-subtle: #b4e4c62b;
-  --border-decorative: #b4e4c62b;
-  --field-bg: #0e3320;
-  --field-bg-hover: #123b26;
-  --action-secondary-bg: #0e3320;
-  --action-secondary-bg-hover: #17442d;
-  --action-tertiary-bg-hover: #17442d;
+  --accent1-border: #4e3300;
+  --accent1-content: #f4dd8b;
+  --accent1-on-solid: #171717;
+  --accent1-solid: #ffd500;
+  --accent1-surface: #1e0e00;
+  --accent2-border: #681500;
+  --accent2-content: #ff986c;
+  --accent2-on-solid: #ffffff;
+  --accent2-solid: #c74a00;
+  --accent2-surface: #2c0000;
+  --action-danger-bg: #d33b36;
+  --action-danger-bg-active: #d73f39;
+  --action-danger-bg-hover: #e74e46;
+  --action-danger-border-hover: #fb6157;
+  --action-danger-fg: #ffffff;
+  --action-disabled-bg: #112c1e;
+  --action-disabled-border: #b4e4c621;
+  --action-disabled-fg: #3d5546;
+  --action-neutral-bg-active: #0d1b13;
   --action-neutral-bg-hover: #17442d;
+  --action-neutral-border-hover: #b4e4c647;
+  --action-primary-bg: #edeae0;
+  --action-primary-bg-active: #76c496;
+  --action-primary-bg-hover: #76c496;
+  --action-primary-border-hover: #76c496;
+  --action-primary-fg: #08130d;
+  --action-secondary-bg: #00000000;
+  --action-secondary-bg-active: #edeae01f;
+  --action-secondary-bg-hover: #edeae014;
+  --action-secondary-border: #edeae066;
+  --action-secondary-border-hover: #edeae0b3;
+  --action-secondary-edge: #edeae066;
+  --action-secondary-edge-hover: #edeae0b3;
+  --action-secondary-fg: #edeae0;
+  --action-secondary-fill-hover: #edeae014;
+  --action-tertiary-bg: #00000000;
+  --action-tertiary-bg-active: #edeae01f;
+  --action-tertiary-bg-hover: #edeae014;
+  --action-tertiary-border-hover: #76c496;
+  --action-tertiary-fg: #76c496;
+  --border-brand: #76c496;
+  --border-control: #edeae066;
+  --border-control-hover: #edeae0b3;
+  --border-decorative: #b4e4c62b;
+  --border-focus: #76c496;
+  --border-inert: #b4e4c647;
+  --border-raised: #b4e4c647;
+  --border-strong: #98a196;
+  --border-subtle: #b4e4c62b;
+  --brand-tint-border: #bed9c9;
+  --brand-tint-content: #171717;
+  --brand-tint-surface: #e6f7ed;
+  --content-brand: #76c496;
+  --content-code: #edeae0;
+  --content-code-comment: #98a196;
+  --content-code-function: #ddaa6f;
+  --content-code-head: #b3b8ac;
+  --content-code-keyword: #77bfe8;
+  --content-code-number: #ff986c;
+  --content-code-string: #8ac584;
+  --content-disabled: #3d5546;
+  --content-eyebrow: #76c496;
+  --content-inverse: #08130d;
+  --content-inverse-secondary: #3d5546;
+  --content-link: #76c496;
+  --content-link-hover: #bfe8ce;
+  --content-link-inverse: #004a1e;
+  --content-link-inverse-hover: #002e17;
+  --content-link-on-brand-solid: #08130d;
+  --content-on-brand-solid: #08130d;
+  --content-on-image: #ffffff;
+  --content-primary: #edeae0;
+  --content-secondary: #b3b8ac;
+  --content-tertiary: #98a196;
+  --field-bg: #0e3320;
+  --field-bg-disabled: #112c1e;
+  --field-bg-hover: #123b26;
+  --field-border: #edeae066;
+  --field-border-focus: #76c496;
+  --field-border-hover: #edeae0b3;
+  --field-content: #edeae0;
+  --field-placeholder: #98a196;
+  --glass-highlight: #ffffff;
+  --glass-on-image-surface: #ffffff24;
+  --glass-on-image-surface-active: #17171729;
+  --glass-on-image-surface-hover: #ffffff33;
+  --glass-surface: #163626c2;
+  --glass-surface-active: #163626eb;
+  --glass-surface-hover: #163626d6;
+  --on-image-action-bg-active: #c7dfcf;
+  --on-image-action-bg-hover: #e0efe5;
+  --on-image-action-fg: #171717;
+  --on-image-action-fg-hover: #171717;
+  --on-image-ink: #edeae0;
+  --on-image-ink-secondary: #edeae0cc;
+  --on-image-link: #ffffff;
+  --on-image-link-hover: #ffffff;
+  --on-image-wash-bg-active: #171717;
+  --on-image-wash-bg-hover: #616161;
+  --status-danger-border: #6e0107;
+  --status-danger-content: #ff978a;
+  --status-danger-icon: #ff978a;
+  --status-danger-on-solid: #ffffff;
+  --status-danger-solid: #d33b36;
+  --status-danger-surface: #2f0000;
+  --status-info-border: #003d5d;
+  --status-info-content: #77bfe8;
+  --status-info-icon: #77bfe8;
+  --status-info-on-solid: #ffffff;
+  --status-info-solid: #007bac;
+  --status-info-surface: #001426;
+  --status-success-border: #10440c;
+  --status-success-content: #8ac584;
+  --status-success-icon: #8ac584;
+  --status-success-on-solid: #ffffff;
+  --status-success-solid: #388331;
+  --status-success-surface: #001800;
+  --status-warning-border: #542d00;
+  --status-warning-content: #ddaa6f;
+  --status-warning-icon: #ddaa6f;
+  --status-warning-on-solid: #ffffff;
+  --status-warning-solid: #a46600;
+  --status-warning-surface: #210a00;
+  --surface-active: #17442d;
+  --surface-brand-solid: #edeae0;
+  --surface-brand-subtle: #0a2416;
+  --surface-code: #0d1b13;
+  --surface-code-head: #112c1e;
+  --surface-default: #0e3320;
+  --surface-disabled: #123b26;
+  --surface-hover: #123b26;
+  --surface-image-scrim: #000000b8;
+  --surface-inverse: #edeae0;
+  --surface-inverse-sunken: #b3b8ac;
+  --surface-overlay-scrim: #000000b8;
+  --surface-page: #0a2416;
+  --surface-raised: #0e3320;
+  --surface-raised-active: #17442d;
+  --surface-raised-hover: #123b26;
+  --surface-subtle: #0a2416;
+  --surface-sunken: #0a2416;
+  --surface-tray: #0e3320;
   background-color: var(--surface-page);
 }

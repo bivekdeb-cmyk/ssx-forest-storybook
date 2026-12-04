@@ -1,0 +1,114 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Forest colour primitives (SSB, dark only). Hand-authored from the UG page's V4 design, which is the reviewed reference: every value here is one V4 renders. Forest's semantic set (forest.semantic.json) aliases these the way ssb-dark aliases neutral.dark and ssb.dark; everything Forest does not change (status, accents, brand tints, code syntax, image glass, shadows) keeps ssb-dark's primitives.",
+  "color": {
+    "$type": "color",
+    "forest": {
+      "dark": {
+        "$description": "Forest's neutral ramp: the role of each step matches neutral.dark's step of the same number where it can (1 page, 2 subtle, 3 card, 4 hover, 5 pressed, 10-12 inks), so generate_semantic.py can swap neutral.dark for forest.dark and apply the short override list. Steps 6-8 are the green band's grounds; 9 is the disabled ink. Every step is green-black, never grey: grey on this ground reads as a stain, not a neutral.",
+        "1": {
+          "$value": "#08130D",
+          "$description": "the page: V4's ground, a green-black. Also text on an inverted block."
+        },
+        "2": {
+          "$value": "#0D1B13",
+          "$description": "a quietly differentiated region (V4's ticker strip), code blocks"
+        },
+        "3": {
+          "$value": "#0C2116",
+          "$description": "cards and panels: one step of the brand's forest green off the ground. V4 uses the same fill for menus and dialogs (see semantic surface.raised)."
+        },
+        "4": {
+          "$value": "#112C1E",
+          "$description": "a card being hovered, a box set inside a card, a chip (V4's card-in)"
+        },
+        "5": {
+          "$value": "#163626",
+          "$description": "a surface being pressed or selected; one step past hover"
+        },
+        "6": {
+          "$value": "#0A2416",
+          "$description": "the green band's ground (V4's forest sections)"
+        },
+        "7": {
+          "$value": "#0E3320",
+          "$description": "a card inside the green band"
+        },
+        "8": {
+          "$value": "#123B26",
+          "$description": "a card inside the green band, hovered"
+        },
+        "9": {
+          "$value": "#3D5546",
+          "$description": "disabled ink: deliberately faint (1.8:1 on its disabled fill, SSB dark's is 1.5:1)"
+        },
+        "10": {
+          "$value": "#98A196",
+          "$description": "the third ink: meta lines and notes (V4's ink 3), placeholders, strong control edges. 6.5:1 on cards."
+        },
+        "11": {
+          "$value": "#B3B8AC",
+          "$description": "the second ink: supporting text (V4's ink 2). 8.4:1 on the page."
+        },
+        "12": {
+          "$value": "#EDEAE0",
+          "$description": "the first ink: titles and body (V4's ink 1), a warm off-white rather than white, which reads glaring on the green. Also the solid fill of the main button and of anything selected."
+        },
+        "bandActive": {
+          "$value": "#17442D",
+          "$description": "a surface pressed inside the green band; one step past 8"
+        },
+        "mint": {
+          "$value": "#76C496",
+          "$description": "the accent: eyebrows, links, the active tab, focus, the main button's hover. V4 softened SSB's bright mint to this (9.1:1 on the page, 8.1 on cards, 6.7 on band cards)."
+        },
+        "line": {
+          "$value": "#B4E4C621",
+          "$description": "hairlines and card edges: the ink leaned to the brand's green at 13%, so an edge reads as a lit rim of the green card, not a grey outline. Decorative, so exempt from 3:1 (as border.decorative is)."
+        },
+        "lineStrong": {
+          "$value": "#B4E4C647",
+          "$description": "the edge of a floating layer (menu, dialog, toast) at 28%: the floating layer shares the card fill, so its edge carries the separation"
+        },
+        "lineBand": {
+          "$value": "#B4E4C62B",
+          "$description": "card edges inside the green band, at 17%: a step firmer, because the band's cards sit closer to their ground"
+        },
+        "outline": {
+          "$value": "#EDEAE066",
+          "$description": "the edge of a control and of the secondary button: the first ink at 40%, as V4's 'Download brochure' outline. 3.3:1 on the page, 3.4 on cards, so it passes the 3:1 control rule."
+        },
+        "outlineHover": {
+          "$value": "#EDEAE0B3",
+          "$description": "that edge hovered: the first ink at 70% (V4's hover)"
+        },
+        "wash": {
+          "$value": "#EDEAE014",
+          "$description": "the fill of a secondary or tertiary button on hover: the first ink at 8% (V4's hover)"
+        },
+        "washActive": {
+          "$value": "#EDEAE01F",
+          "$description": "that fill pressed: 12%"
+        },
+        "inkOnImageSecondary": {
+          "$value": "#EDEAE0CC",
+          "$description": "secondary text over a photo: the first ink at 80% (V4)"
+        },
+        "glass": {
+          "rest": {
+            "$value": "#163626C2",
+            "$description": "glass over the page, at rest: step 5 at 76%, the same alpha as ssb-dark's glass"
+          },
+          "hover": {
+            "$value": "#163626D6",
+            "$description": "glass hovered (84%)"
+          },
+          "active": {
+            "$value": "#163626EB",
+            "$description": "glass pressed (92%)"
+          }
+        }
+      }
+    }
+  }
+}

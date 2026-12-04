@@ -1,0 +1,1131 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Forest's semantic colour sets: two more theme keys beside sst-light, sst-dark, ssb-light and ssb-dark in the generated semantic file. Same names as every other theme (plus content.tertiary and content.eyebrow, new in all five), only the alias targets change. ssb-forest is the page; ssb-forest-band is a green band inside a Forest page. Only Forest's own reasons are written here (FOREST: / NEW TOKEN); every other token keeps ssb-dark's description in the generated file.",
+  "semantic": {
+    "$type": "color",
+    "ssb-forest": {
+      "surface": {
+        "page": {
+          "$value": "{color.forest.dark.1}"
+        },
+        "subtle": {
+          "$value": "{color.forest.dark.2}"
+        },
+        "default": {
+          "$value": "{color.forest.dark.3}"
+        },
+        "hover": {
+          "$value": "{color.forest.dark.4}"
+        },
+        "active": {
+          "$value": "{color.forest.dark.5}"
+        },
+        "raised": {
+          "$value": "{color.forest.dark.3}",
+          "$description": "FOREST: V4 gives menus, dialogs and popovers the card fill; their 28% edge (border.raised) and the overlay shadow separate them. A lighter value would change V4 cards built on this token."
+        },
+        "raisedHover": {
+          "$value": "{color.forest.dark.4}",
+          "$description": "FOREST: one step past surface.raised, which is step 3 in Forest"
+        },
+        "raisedActive": {
+          "$value": "{color.forest.dark.5}",
+          "$description": "FOREST: two steps past surface.raised"
+        },
+        "sunken": {
+          "$value": "{color.forest.dark.1}",
+          "$description": "FOREST: V4 sets the sunken ground to the page itself"
+        },
+        "inverse": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "imageScrim": {
+          "$value": "{color.scrim}"
+        },
+        "overlayScrim": {
+          "$value": "{color.overlayScrim.dark}"
+        },
+        "inverseSunken": {
+          "$value": "{color.forest.dark.11}"
+        },
+        "tray": {
+          "$value": "{color.forest.dark.3}"
+        },
+        "brandSubtle": {
+          "$value": "{color.forest.dark.6}",
+          "$description": "FOREST: the green band's ground"
+        },
+        "brandSolid": {
+          "$value": "{color.forest.dark.12}",
+          "$description": "FOREST: selected things are off-white in Forest, never green: the main button, a ticked checkbox, a switch that is on, a solid badge (V4)"
+        },
+        "disabled": {
+          "$value": "{color.forest.dark.4}"
+        },
+        "code": {
+          "$value": "{color.forest.dark.2}"
+        },
+        "codeHead": {
+          "$value": "{color.forest.dark.4}"
+        }
+      },
+      "shadow": {
+        "1": {
+          "$value": "{shadow.dark.1}"
+        },
+        "2": {
+          "$value": "{shadow.dark.2}"
+        },
+        "3": {
+          "$value": "{shadow.dark.3}"
+        },
+        "4": {
+          "$value": "{shadow.dark.4}"
+        },
+        "5": {
+          "$value": "{shadow.dark.5}"
+        },
+        "6": {
+          "$value": "{shadow.dark.6}"
+        },
+        "raised": {
+          "$value": "{shadow.dark.2}"
+        },
+        "overlay": {
+          "$value": "{shadow.dark.4}"
+        }
+      },
+      "content": {
+        "primary": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "secondary": {
+          "$value": "{color.forest.dark.11}"
+        },
+        "disabled": {
+          "$value": "{color.forest.dark.9}",
+          "$description": "FOREST: disabled ink, green-black"
+        },
+        "inverse": {
+          "$value": "{color.forest.dark.1}"
+        },
+        "code": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "codeKeyword": {
+          "$value": "{color.info.dark.11}"
+        },
+        "codeFunction": {
+          "$value": "{color.warning.dark.11}"
+        },
+        "codeString": {
+          "$value": "{color.success.dark.11}"
+        },
+        "codeNumber": {
+          "$value": "{color.accent2.dark.11}"
+        },
+        "codeComment": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "FOREST: the third ink"
+        },
+        "codeHead": {
+          "$value": "{color.forest.dark.11}"
+        },
+        "inverseSecondary": {
+          "$value": "{color.forest.dark.9}",
+          "$description": "FOREST: secondary text on the off-white inverted block (7:1)"
+        },
+        "brand": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: V4's accent, softer than SSB's mint"
+        },
+        "link": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: V4's accent"
+        },
+        "linkHover": {
+          "$value": "{color.ssb.dark.12}"
+        },
+        "linkInverse": {
+          "$value": "{color.ssb.light.11}"
+        },
+        "linkInverseHover": {
+          "$value": "{color.ssb.light.12}"
+        },
+        "linkOnBrandSolid": {
+          "$value": "{color.forest.dark.1}",
+          "$description": "FOREST: green-black on the off-white solid"
+        },
+        "onImage": {
+          "$value": "{color.onImage}"
+        },
+        "onBrandSolid": {
+          "$value": "{color.forest.dark.1}",
+          "$description": "FOREST: green-black on the off-white solid"
+        },
+        "tertiary": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "NEW TOKEN. The third ink, for meta lines and notes (V4's ink 3). In sst-light, sst-dark, ssb-light and ssb-dark it aliases the same primitive as content.secondary, so nothing changes there."
+        },
+        "eyebrow": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "NEW TOKEN. Eyebrows and kickers. V4 sets every one in the accent; in the other four themes it aliases the same primitive as content.secondary (grey eyebrows, as today)."
+        }
+      },
+      "border": {
+        "decorative": {
+          "$value": "{color.forest.dark.line}",
+          "$description": "FOREST: V4 hairline: green-leaning ink at 13%"
+        },
+        "subtle": {
+          "$value": "{color.forest.dark.line}",
+          "$description": "FOREST: V4 hairline: green-leaning ink at 13%"
+        },
+        "raised": {
+          "$value": "{color.forest.dark.lineStrong}",
+          "$description": "FOREST: the floating layer shares the card fill, so its 28% edge carries the separation"
+        },
+        "control": {
+          "$value": "{color.forest.dark.outline}",
+          "$description": "FOREST: V4's control edge: the first ink at 40%, the 'Download brochure' outline (3.3:1)"
+        },
+        "controlHover": {
+          "$value": "{color.forest.dark.outlineHover}",
+          "$description": "FOREST: the control edge hovered: 70%"
+        },
+        "strong": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "FOREST: the third ink as a strong edge"
+        },
+        "inert": {
+          "$value": "{color.forest.dark.lineStrong}",
+          "$description": "FOREST: a non-interactive edge, at the floating-layer strength"
+        },
+        "brand": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: V4's accent"
+        },
+        "focus": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: the focus ring in the accent: 9.1:1 on the page, 8.1 on cards"
+        }
+      },
+      "action": {
+        "primary": {
+          "bg": {
+            "$value": "{color.forest.dark.12}",
+            "$description": "FOREST: V4's main button: an off-white pill"
+          },
+          "bgHover": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: V4's main button hovered: mint"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: pressed: the hover mint, as V4"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: as its fill"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.1}",
+            "$description": "FOREST: the page's green-black on the off-white pill (16:1)"
+          }
+        },
+        "secondary": {
+          "bg": {
+            "$value": "{color.transparent}",
+            "$description": "FOREST: V4's secondary button has no fill: the outline alone"
+          },
+          "bgHover": {
+            "$value": "{color.forest.dark.wash}",
+            "$description": "FOREST: V4's secondary hover: the first ink at 8%"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.washActive}",
+            "$description": "FOREST: pressed: 12%"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.12}"
+          },
+          "border": {
+            "$value": "{color.forest.dark.outline}",
+            "$description": "FOREST: V4's secondary button: an off-white outline at 40%, lighter than a grey edge"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.outlineHover}",
+            "$description": "FOREST: V4's secondary button hovered: the outline at 70%"
+          },
+          "edge": {
+            "$value": "{color.forest.dark.outline}",
+            "$description": "NEW TOKEN. The standalone secondary button's outline. Today Button draws it border-current (the label colour); with this token it draws border-action-secondary-edge, and in the other four themes the token aliases the same primitive as action.secondary.fg, so they look exactly as today. Forest: V4's 'Download brochure' outline, the first ink at 40% (3.3:1 on the page). action.secondary.border stays the button-group seam."
+          },
+          "edgeHover": {
+            "$value": "{color.forest.dark.outlineHover}",
+            "$description": "NEW TOKEN. That outline hovered. Other four themes: as action.secondary.fg (unchanged). Forest: 70% (V4)."
+          },
+          "fillHover": {
+            "$value": "{color.forest.dark.wash}",
+            "$description": "NEW TOKEN. The secondary button's fill on hover. Other four themes: color.transparent (no fill on hover, as decided 2026-09-27). Forest: the first ink at 8% (V4)."
+          }
+        },
+        "tertiary": {
+          "bg": {
+            "$value": "{color.transparent}"
+          },
+          "bgHover": {
+            "$value": "{color.forest.dark.wash}",
+            "$description": "FOREST: as the secondary button"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.washActive}",
+            "$description": "FOREST: as the secondary button"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: the accent"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: the accent"
+          }
+        },
+        "danger": {
+          "bg": {
+            "$value": "{color.danger.dark.solidAction}"
+          },
+          "bgHover": {
+            "$value": "{color.danger.dark.solidActionHover}"
+          },
+          "bgActive": {
+            "$value": "{color.danger.dark.9}",
+            "$description": "FOREST: pressed: ssb-dark's pressed red is 2.9:1 on the green page and 2.5:1 in the band, under the 3:1 boundary rule; danger.dark.9 holds 4.2:1 and 3.7:1, and its white label 4.5:1"
+          },
+          "borderHover": {
+            "$value": "{color.danger.dark.solidActionHoverBorder}"
+          },
+          "fg": {
+            "$value": "{color.danger.dark.onSolidAction}"
+          }
+        },
+        "neutral": {
+          "bgHover": {
+            "$value": "{color.forest.dark.5}"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.2}"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.lineStrong}",
+            "$description": "FOREST: a neutral control hovered: the 28% edge"
+          }
+        },
+        "disabled": {
+          "bg": {
+            "$value": "{color.forest.dark.4}"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.9}",
+            "$description": "FOREST: disabled ink, green-black"
+          },
+          "border": {
+            "$value": "{color.forest.dark.line}",
+            "$description": "FOREST: the hairline"
+          }
+        }
+      },
+      "field": {
+        "bg": {
+          "$value": "{color.forest.dark.3}"
+        },
+        "bgHover": {
+          "$value": "{color.forest.dark.4}"
+        },
+        "bgDisabled": {
+          "$value": "{color.forest.dark.4}"
+        },
+        "border": {
+          "$value": "{color.forest.dark.outline}",
+          "$description": "FOREST: inputs share the control edge"
+        },
+        "borderHover": {
+          "$value": "{color.forest.dark.outlineHover}",
+          "$description": "FOREST: the input edge hovered: 70%"
+        },
+        "borderFocus": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: the focus ring in the accent"
+        },
+        "content": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "placeholder": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "FOREST: the third ink"
+        }
+      },
+      "accent1": {
+        "surface": {
+          "$value": "{color.accent1.dark.3}"
+        },
+        "border": {
+          "$value": "{color.accent1.dark.7}"
+        },
+        "content": {
+          "$value": "{color.accent1.dark.11}"
+        },
+        "solid": {
+          "$value": "{color.accent1.dark.solidHighlight}"
+        },
+        "onSolid": {
+          "$value": "{color.accent1.dark.onSolidHighlight}"
+        }
+      },
+      "brandTint": {
+        "surface": {
+          "$value": "{color.brandTint.ssb.surface}"
+        },
+        "content": {
+          "$value": "{color.brandTint.ssb.contentMax}"
+        },
+        "border": {
+          "$value": "{color.brandTint.ssb.border}"
+        }
+      },
+      "accent2": {
+        "surface": {
+          "$value": "{color.accent2.dark.3}"
+        },
+        "border": {
+          "$value": "{color.accent2.dark.7}"
+        },
+        "content": {
+          "$value": "{color.accent2.dark.11}"
+        },
+        "solid": {
+          "$value": "{color.accent2.dark.solidAction}"
+        },
+        "onSolid": {
+          "$value": "{color.accent2.dark.onSolidAction}"
+        }
+      },
+      "onImage": {
+        "ink": {
+          "$value": "{color.forest.dark.12}",
+          "$description": "FOREST: V4's text over photos: the first ink, not pure white"
+        },
+        "inkSecondary": {
+          "$value": "{color.forest.dark.inkOnImageSecondary}",
+          "$description": "FOREST: V4's secondary text over photos: the first ink at 80%"
+        },
+        "link": {
+          "$value": "{color.onImage}"
+        },
+        "linkHover": {
+          "$value": "{color.onImage}"
+        },
+        "action": {
+          "fg": {
+            "$value": "{color.neutral.light.12}"
+          },
+          "fgHover": {
+            "$value": "{color.neutral.light.12}"
+          },
+          "bgHover": {
+            "$value": "{color.ssb.light.4}"
+          },
+          "bgActive": {
+            "$value": "{color.ssb.light.6}"
+          }
+        },
+        "wash": {
+          "bgHover": {
+            "$value": "{color.neutral.light.11}",
+            "$description": "FOREST: the outline button over a photo, hovered: one step darker than ssb-dark's, because Forest's on-image ink is the off-white, not white (5.2:1)"
+          },
+          "bgActive": {
+            "$value": "{color.neutral.light.12}"
+          }
+        }
+      },
+      "glass": {
+        "surface": {
+          "$value": "{color.forest.dark.glass.rest}",
+          "$description": "FOREST: glass over the page, in the green"
+        },
+        "surfaceHover": {
+          "$value": "{color.forest.dark.glass.hover}",
+          "$description": "FOREST: glass hovered"
+        },
+        "surfaceActive": {
+          "$value": "{color.forest.dark.glass.active}",
+          "$description": "FOREST: glass pressed"
+        },
+        "onImage": {
+          "surface": {
+            "$value": "{color.glass.image.rest}"
+          },
+          "surfaceHover": {
+            "$value": "{color.glass.image.hover}"
+          },
+          "surfaceActive": {
+            "$value": "{color.glass.image.active}"
+          }
+        },
+        "highlight": {
+          "$value": "{color.onImage}"
+        }
+      },
+      "status": {
+        "success": {
+          "surface": {
+            "$value": "{color.success.dark.3}"
+          },
+          "border": {
+            "$value": "{color.success.dark.7}"
+          },
+          "content": {
+            "$value": "{color.success.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.success.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.success.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.success.dark.onSolidAction}"
+          }
+        },
+        "warning": {
+          "surface": {
+            "$value": "{color.warning.dark.3}"
+          },
+          "border": {
+            "$value": "{color.warning.dark.7}"
+          },
+          "content": {
+            "$value": "{color.warning.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.warning.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.warning.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.warning.dark.onSolidAction}"
+          }
+        },
+        "danger": {
+          "surface": {
+            "$value": "{color.danger.dark.3}"
+          },
+          "border": {
+            "$value": "{color.danger.dark.7}"
+          },
+          "content": {
+            "$value": "{color.danger.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.danger.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.danger.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.danger.dark.onSolidAction}"
+          }
+        },
+        "info": {
+          "surface": {
+            "$value": "{color.info.dark.3}"
+          },
+          "border": {
+            "$value": "{color.info.dark.7}"
+          },
+          "content": {
+            "$value": "{color.info.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.info.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.info.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.info.dark.onSolidAction}"
+          }
+        }
+      }
+    },
+    "ssb-forest-band": {
+      "surface": {
+        "page": {
+          "$value": "{color.forest.dark.6}",
+          "$description": "FOREST: the band's ground"
+        },
+        "subtle": {
+          "$value": "{color.forest.dark.6}",
+          "$description": "FOREST: the band's ground"
+        },
+        "default": {
+          "$value": "{color.forest.dark.7}",
+          "$description": "FOREST: a card inside the band"
+        },
+        "hover": {
+          "$value": "{color.forest.dark.8}",
+          "$description": "FOREST: hovered inside the band"
+        },
+        "active": {
+          "$value": "{color.forest.dark.bandActive}",
+          "$description": "FOREST: pressed inside the band"
+        },
+        "raised": {
+          "$value": "{color.forest.dark.7}",
+          "$description": "FOREST: a card inside the band"
+        },
+        "raisedHover": {
+          "$value": "{color.forest.dark.8}",
+          "$description": "FOREST: hovered inside the band"
+        },
+        "raisedActive": {
+          "$value": "{color.forest.dark.bandActive}",
+          "$description": "FOREST: pressed inside the band"
+        },
+        "sunken": {
+          "$value": "{color.forest.dark.6}",
+          "$description": "FOREST: the band's ground"
+        },
+        "inverse": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "imageScrim": {
+          "$value": "{color.scrim}"
+        },
+        "overlayScrim": {
+          "$value": "{color.overlayScrim.dark}"
+        },
+        "inverseSunken": {
+          "$value": "{color.forest.dark.11}"
+        },
+        "tray": {
+          "$value": "{color.forest.dark.7}",
+          "$description": "FOREST: a card inside the band"
+        },
+        "brandSubtle": {
+          "$value": "{color.forest.dark.6}",
+          "$description": "FOREST: the green band's ground"
+        },
+        "brandSolid": {
+          "$value": "{color.forest.dark.12}",
+          "$description": "FOREST: selected things are off-white in Forest, never green: the main button, a ticked checkbox, a switch that is on, a solid badge (V4)"
+        },
+        "disabled": {
+          "$value": "{color.forest.dark.8}",
+          "$description": "FOREST: disabled inside the band"
+        },
+        "code": {
+          "$value": "{color.forest.dark.2}"
+        },
+        "codeHead": {
+          "$value": "{color.forest.dark.4}"
+        }
+      },
+      "shadow": {
+        "1": {
+          "$value": "{shadow.dark.1}"
+        },
+        "2": {
+          "$value": "{shadow.dark.2}"
+        },
+        "3": {
+          "$value": "{shadow.dark.3}"
+        },
+        "4": {
+          "$value": "{shadow.dark.4}"
+        },
+        "5": {
+          "$value": "{shadow.dark.5}"
+        },
+        "6": {
+          "$value": "{shadow.dark.6}"
+        },
+        "raised": {
+          "$value": "{shadow.dark.2}"
+        },
+        "overlay": {
+          "$value": "{shadow.dark.4}"
+        }
+      },
+      "content": {
+        "primary": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "secondary": {
+          "$value": "{color.forest.dark.11}"
+        },
+        "disabled": {
+          "$value": "{color.forest.dark.9}",
+          "$description": "FOREST: disabled ink, green-black"
+        },
+        "inverse": {
+          "$value": "{color.forest.dark.1}"
+        },
+        "code": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "codeKeyword": {
+          "$value": "{color.info.dark.11}"
+        },
+        "codeFunction": {
+          "$value": "{color.warning.dark.11}"
+        },
+        "codeString": {
+          "$value": "{color.success.dark.11}"
+        },
+        "codeNumber": {
+          "$value": "{color.accent2.dark.11}"
+        },
+        "codeComment": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "FOREST: the third ink"
+        },
+        "codeHead": {
+          "$value": "{color.forest.dark.11}"
+        },
+        "inverseSecondary": {
+          "$value": "{color.forest.dark.9}",
+          "$description": "FOREST: secondary text on the off-white inverted block (7:1)"
+        },
+        "brand": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: V4's accent, softer than SSB's mint"
+        },
+        "link": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: V4's accent"
+        },
+        "linkHover": {
+          "$value": "{color.ssb.dark.12}"
+        },
+        "linkInverse": {
+          "$value": "{color.ssb.light.11}"
+        },
+        "linkInverseHover": {
+          "$value": "{color.ssb.light.12}"
+        },
+        "linkOnBrandSolid": {
+          "$value": "{color.forest.dark.1}",
+          "$description": "FOREST: green-black on the off-white solid"
+        },
+        "onImage": {
+          "$value": "{color.onImage}"
+        },
+        "onBrandSolid": {
+          "$value": "{color.forest.dark.1}",
+          "$description": "FOREST: green-black on the off-white solid"
+        },
+        "tertiary": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "NEW TOKEN. The third ink, for meta lines and notes (V4's ink 3). In sst-light, sst-dark, ssb-light and ssb-dark it aliases the same primitive as content.secondary, so nothing changes there."
+        },
+        "eyebrow": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "NEW TOKEN. Eyebrows and kickers. V4 sets every one in the accent; in the other four themes it aliases the same primitive as content.secondary (grey eyebrows, as today)."
+        }
+      },
+      "border": {
+        "decorative": {
+          "$value": "{color.forest.dark.lineBand}",
+          "$description": "FOREST: card edges inside the band, at 17%"
+        },
+        "subtle": {
+          "$value": "{color.forest.dark.lineBand}",
+          "$description": "FOREST: card edges inside the band, at 17%"
+        },
+        "raised": {
+          "$value": "{color.forest.dark.lineStrong}",
+          "$description": "FOREST: the floating layer shares the card fill, so its 28% edge carries the separation"
+        },
+        "control": {
+          "$value": "{color.forest.dark.outline}",
+          "$description": "FOREST: V4's control edge: the first ink at 40%, the 'Download brochure' outline (3.3:1)"
+        },
+        "controlHover": {
+          "$value": "{color.forest.dark.outlineHover}",
+          "$description": "FOREST: the control edge hovered: 70%"
+        },
+        "strong": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "FOREST: the third ink as a strong edge"
+        },
+        "inert": {
+          "$value": "{color.forest.dark.lineStrong}",
+          "$description": "FOREST: a non-interactive edge, at the floating-layer strength"
+        },
+        "brand": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: V4's accent"
+        },
+        "focus": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: the focus ring in the accent: 9.1:1 on the page, 8.1 on cards"
+        }
+      },
+      "action": {
+        "primary": {
+          "bg": {
+            "$value": "{color.forest.dark.12}",
+            "$description": "FOREST: V4's main button: an off-white pill"
+          },
+          "bgHover": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: V4's main button hovered: mint"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: pressed: the hover mint, as V4"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: as its fill"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.1}",
+            "$description": "FOREST: the page's green-black on the off-white pill (16:1)"
+          }
+        },
+        "secondary": {
+          "bg": {
+            "$value": "{color.transparent}",
+            "$description": "FOREST: V4's secondary button has no fill: the outline alone"
+          },
+          "bgHover": {
+            "$value": "{color.forest.dark.wash}",
+            "$description": "FOREST: V4's secondary hover: the first ink at 8%"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.washActive}",
+            "$description": "FOREST: pressed: 12%"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.12}"
+          },
+          "border": {
+            "$value": "{color.forest.dark.outline}",
+            "$description": "FOREST: V4's secondary button: an off-white outline at 40%, lighter than a grey edge"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.outlineHover}",
+            "$description": "FOREST: V4's secondary button hovered: the outline at 70%"
+          },
+          "edge": {
+            "$value": "{color.forest.dark.outline}",
+            "$description": "NEW TOKEN. The standalone secondary button's outline. Today Button draws it border-current (the label colour); with this token it draws border-action-secondary-edge, and in the other four themes the token aliases the same primitive as action.secondary.fg, so they look exactly as today. Forest: V4's 'Download brochure' outline, the first ink at 40% (3.3:1 on the page). action.secondary.border stays the button-group seam."
+          },
+          "edgeHover": {
+            "$value": "{color.forest.dark.outlineHover}",
+            "$description": "NEW TOKEN. That outline hovered. Other four themes: as action.secondary.fg (unchanged). Forest: 70% (V4)."
+          },
+          "fillHover": {
+            "$value": "{color.forest.dark.wash}",
+            "$description": "NEW TOKEN. The secondary button's fill on hover. Other four themes: color.transparent (no fill on hover, as decided 2026-09-27). Forest: the first ink at 8% (V4)."
+          }
+        },
+        "tertiary": {
+          "bg": {
+            "$value": "{color.transparent}"
+          },
+          "bgHover": {
+            "$value": "{color.forest.dark.wash}",
+            "$description": "FOREST: as the secondary button"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.washActive}",
+            "$description": "FOREST: as the secondary button"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: the accent"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.mint}",
+            "$description": "FOREST: the accent"
+          }
+        },
+        "danger": {
+          "bg": {
+            "$value": "{color.danger.dark.solidAction}"
+          },
+          "bgHover": {
+            "$value": "{color.danger.dark.solidActionHover}"
+          },
+          "bgActive": {
+            "$value": "{color.danger.dark.9}",
+            "$description": "FOREST: pressed: ssb-dark's pressed red is 2.9:1 on the green page and 2.5:1 in the band, under the 3:1 boundary rule; danger.dark.9 holds 4.2:1 and 3.7:1, and its white label 4.5:1"
+          },
+          "borderHover": {
+            "$value": "{color.danger.dark.solidActionHoverBorder}"
+          },
+          "fg": {
+            "$value": "{color.danger.dark.onSolidAction}"
+          }
+        },
+        "neutral": {
+          "bgHover": {
+            "$value": "{color.forest.dark.bandActive}",
+            "$description": "FOREST: pressed inside the band"
+          },
+          "bgActive": {
+            "$value": "{color.forest.dark.2}"
+          },
+          "borderHover": {
+            "$value": "{color.forest.dark.lineStrong}",
+            "$description": "FOREST: a neutral control hovered: the 28% edge"
+          }
+        },
+        "disabled": {
+          "bg": {
+            "$value": "{color.forest.dark.4}"
+          },
+          "fg": {
+            "$value": "{color.forest.dark.9}",
+            "$description": "FOREST: disabled ink, green-black"
+          },
+          "border": {
+            "$value": "{color.forest.dark.line}",
+            "$description": "FOREST: the hairline"
+          }
+        }
+      },
+      "field": {
+        "bg": {
+          "$value": "{color.forest.dark.7}",
+          "$description": "FOREST: a field inside the band"
+        },
+        "bgHover": {
+          "$value": "{color.forest.dark.8}",
+          "$description": "FOREST: a field hovered inside the band"
+        },
+        "bgDisabled": {
+          "$value": "{color.forest.dark.4}"
+        },
+        "border": {
+          "$value": "{color.forest.dark.outline}",
+          "$description": "FOREST: inputs share the control edge"
+        },
+        "borderHover": {
+          "$value": "{color.forest.dark.outlineHover}",
+          "$description": "FOREST: the input edge hovered: 70%"
+        },
+        "borderFocus": {
+          "$value": "{color.forest.dark.mint}",
+          "$description": "FOREST: the focus ring in the accent"
+        },
+        "content": {
+          "$value": "{color.forest.dark.12}"
+        },
+        "placeholder": {
+          "$value": "{color.forest.dark.10}",
+          "$description": "FOREST: the third ink"
+        }
+      },
+      "accent1": {
+        "surface": {
+          "$value": "{color.accent1.dark.3}"
+        },
+        "border": {
+          "$value": "{color.accent1.dark.7}"
+        },
+        "content": {
+          "$value": "{color.accent1.dark.11}"
+        },
+        "solid": {
+          "$value": "{color.accent1.dark.solidHighlight}"
+        },
+        "onSolid": {
+          "$value": "{color.accent1.dark.onSolidHighlight}"
+        }
+      },
+      "brandTint": {
+        "surface": {
+          "$value": "{color.brandTint.ssb.surface}"
+        },
+        "content": {
+          "$value": "{color.brandTint.ssb.contentMax}"
+        },
+        "border": {
+          "$value": "{color.brandTint.ssb.border}"
+        }
+      },
+      "accent2": {
+        "surface": {
+          "$value": "{color.accent2.dark.3}"
+        },
+        "border": {
+          "$value": "{color.accent2.dark.7}"
+        },
+        "content": {
+          "$value": "{color.accent2.dark.11}"
+        },
+        "solid": {
+          "$value": "{color.accent2.dark.solidAction}"
+        },
+        "onSolid": {
+          "$value": "{color.accent2.dark.onSolidAction}"
+        }
+      },
+      "onImage": {
+        "ink": {
+          "$value": "{color.forest.dark.12}",
+          "$description": "FOREST: V4's text over photos: the first ink, not pure white"
+        },
+        "inkSecondary": {
+          "$value": "{color.forest.dark.inkOnImageSecondary}",
+          "$description": "FOREST: V4's secondary text over photos: the first ink at 80%"
+        },
+        "link": {
+          "$value": "{color.onImage}"
+        },
+        "linkHover": {
+          "$value": "{color.onImage}"
+        },
+        "action": {
+          "fg": {
+            "$value": "{color.neutral.light.12}"
+          },
+          "fgHover": {
+            "$value": "{color.neutral.light.12}"
+          },
+          "bgHover": {
+            "$value": "{color.ssb.light.4}"
+          },
+          "bgActive": {
+            "$value": "{color.ssb.light.6}"
+          }
+        },
+        "wash": {
+          "bgHover": {
+            "$value": "{color.neutral.light.11}",
+            "$description": "FOREST: the outline button over a photo, hovered: one step darker than ssb-dark's, because Forest's on-image ink is the off-white, not white (5.2:1)"
+          },
+          "bgActive": {
+            "$value": "{color.neutral.light.12}"
+          }
+        }
+      },
+      "glass": {
+        "surface": {
+          "$value": "{color.forest.dark.glass.rest}",
+          "$description": "FOREST: glass over the page, in the green"
+        },
+        "surfaceHover": {
+          "$value": "{color.forest.dark.glass.hover}",
+          "$description": "FOREST: glass hovered"
+        },
+        "surfaceActive": {
+          "$value": "{color.forest.dark.glass.active}",
+          "$description": "FOREST: glass pressed"
+        },
+        "onImage": {
+          "surface": {
+            "$value": "{color.glass.image.rest}"
+          },
+          "surfaceHover": {
+            "$value": "{color.glass.image.hover}"
+          },
+          "surfaceActive": {
+            "$value": "{color.glass.image.active}"
+          }
+        },
+        "highlight": {
+          "$value": "{color.onImage}"
+        }
+      },
+      "status": {
+        "success": {
+          "surface": {
+            "$value": "{color.success.dark.3}"
+          },
+          "border": {
+            "$value": "{color.success.dark.7}"
+          },
+          "content": {
+            "$value": "{color.success.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.success.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.success.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.success.dark.onSolidAction}"
+          }
+        },
+        "warning": {
+          "surface": {
+            "$value": "{color.warning.dark.3}"
+          },
+          "border": {
+            "$value": "{color.warning.dark.7}"
+          },
+          "content": {
+            "$value": "{color.warning.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.warning.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.warning.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.warning.dark.onSolidAction}"
+          }
+        },
+        "danger": {
+          "surface": {
+            "$value": "{color.danger.dark.3}"
+          },
+          "border": {
+            "$value": "{color.danger.dark.7}"
+          },
+          "content": {
+            "$value": "{color.danger.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.danger.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.danger.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.danger.dark.onSolidAction}"
+          }
+        },
+        "info": {
+          "surface": {
+            "$value": "{color.info.dark.3}"
+          },
+          "border": {
+            "$value": "{color.info.dark.7}"
+          },
+          "content": {
+            "$value": "{color.info.dark.11}"
+          },
+          "icon": {
+            "$value": "{color.info.dark.11}"
+          },
+          "solid": {
+            "$value": "{color.info.dark.solidAction}"
+          },
+          "onSolid": {
+            "$value": "{color.info.dark.onSolidAction}"
+          }
+        }
+      }
+    }
+  }
+}

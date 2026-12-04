@@ -10,12 +10,22 @@ from npm), as a Storybook for review before Forest goes into the design system i
 
 ## The files that go into the design system
 
+Forest is authored the way the system's own themes are: DTCG token sources, a colour ramp plus a semantic
+set that aliases it, generated to CSS.
+
 | File here | Goes to |
 | --- | --- |
+| `tokens/forest.primitives.json` | the colour primitives: the `forest.dark` ramp and its named see-through steps |
+| `tokens/forest.semantic.json` | two more theme keys (`ssb-forest`, `ssb-forest-band`) in the generated semantic file; same names as every theme, plus 5 new ones listed in it |
+| `tokens/forest.type.json` | Forest's type roles, in the system's mobile/desktop format, with V4's departures as declared exceptions |
+| `tokens/forest-vs-ssb-dark.tsv` | every token whose alias differs from ssb-dark |
+| `src/foundations/forest.css` | what the build should emit for Forest (generated from `tokens/`) |
+| `src/foundations/theme-utilities.css` | the three small code changes (type utilities, two colour utilities and the eyebrow, the secondary button) |
 | `src/foundations/Forest.stories.tsx` | `react/src/foundations/Forest.stories.tsx` |
 | `.storybook/preview-palette.tsx` | merged into `react/.storybook/preview.tsx` |
-| `src/foundations/forest.css` | the token sources (`tokens/*.json`), as Forest's values |
-| `src/foundations/theme-utilities.css` | two small edits in `react/src/styles/theme.css` and the eyebrow components |
+
+Every colour matches what the reviewed V4 page renders, and the system's own 70 contrast pairings for SSB dark
+pass on Forest and on the green band.
 
 Switch Forest on with `<html data-brand="ssb" data-theme="dark" data-palette="forest">`; a green band is
 `data-palette="forest-band"` on a section.

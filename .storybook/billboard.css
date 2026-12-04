@@ -1,0 +1,24 @@
+.type-billboard-sm {
+  font-size: var(--type-billboard-sm-size);
+  line-height: var(--type-billboard-sm-lh);
+  letter-spacing: var(--type-billboard-sm-tracking);
+  font-weight: var(--type-billboard-sm-weight);
+}
+.type-billboard-md {
+  font-size: var(--type-billboard-md-size);
+  line-height: var(--type-billboard-md-lh);
+  letter-spacing: var(--type-billboard-md-tracking);
+  font-weight: var(--type-billboard-md-weight);
+}
+.type-billboard-lg {
+  font-size: var(--type-billboard-lg-size);
+  line-height: var(--type-billboard-lg-lh);
+  letter-spacing: var(--type-billboard-lg-tracking);
+  font-weight: var(--type-billboard-lg-weight);
+}
+.type-billboard-xl {
+  font-size: var(--type-billboard-xl-size);
+  line-height: var(--type-billboard-xl-lh);
+  letter-spacing: var(--type-billboard-xl-tracking);
+  font-weight: var(--type-billboard-xl-weight);
+}

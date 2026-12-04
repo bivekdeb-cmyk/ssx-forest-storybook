@@ -1,0 +1,45 @@
+/* ─────────────────────────────────────────────────────────────────────────────────────────────────────
+   The one code change Forest needs in the design system, besides tokens: the type utilities in
+   src/styles/theme.css set size, line height, tracking and weight, but not the face. Add two lines to six
+   utilities so the hero, section titles and figures can take the serif. Only Forest sets the new
+   tokens; everywhere else they fall back to today's sans and no variation, so nothing else changes.
+
+   Below: the six utilities as they become (unchanged lines kept for context; the new lines are marked).
+   In the plain-CSS check these are written as classes; in theme.css they stay `@utility type-…`.
+   ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.type-hero {
+  font-family: var(--type-hero-family, var(--font-family-sans)); /* new */
+  font-variation-settings: var(--type-serif-variation, normal); /* new */
+  font-size: var(--type-hero-size);
+  line-height: var(--type-hero-lh);
+  letter-spacing: var(--type-hero-tracking);
+  font-weight: var(--type-hero-weight);
+}
+.type-display {
+  font-family: var(--type-display-family, var(--font-family-sans)); /* new */
+  font-variation-settings: var(--type-serif-variation, normal); /* new */
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-lh);
+  letter-spacing: var(--type-display-tracking);
+  font-weight: var(--type-display-weight);
+}
+.type-billboard-sm,
+.type-billboard-md,
+.type-billboard-lg,
+.type-billboard-xl {
+  font-family: var(--type-billboard-family, var(--font-family-sans)); /* new */
+  font-variation-settings: var(--type-serif-variation, normal); /* new */
+}
+
+/* ── Eyebrows ──────────────────────────────────────────────────────────────────────────────────────
+   V4 sets every eyebrow (section kickers, card eyebrows, labels) in the accent. The design system's
+   CardEyebrow and Heading size="eyebrow" use text-content-secondary. Change:
+     1. theme.css, in @theme inline:  --color-content-eyebrow: var(--content-eyebrow, var(--content-secondary));
+     2. CardEyebrow and Heading's eyebrow size: text-content-secondary → text-content-eyebrow
+   Only Forest defines --content-eyebrow, so every other theme keeps its grey eyebrows.
+   The rule below does the same thing in plain CSS, for the check page. */
+[data-slot='card-eyebrow'],
+[data-slot='heading'].type-eyebrow {
+  color: var(--content-eyebrow, var(--content-secondary));
+}

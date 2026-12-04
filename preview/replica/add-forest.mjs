@@ -52,7 +52,19 @@ const toKit = (file) => `<script>
 html = html.replace('<head>', '<head>\n' + toKit('iframe.html'));
 html = html.replace('</head>', script + '\n</head>');
 writeFileSync(dir + '/iframe.html', html);
+// One site: show the kit's Forest stories inside this Storybook's sidebar, through Storybook composition
+// (refs). The build ships an empty window['REFS']; point it at ./forest-kit (resolved against this page, so it
+// works on github.io and on localhost alike). Composed story ids are prefixed with the ref's key, so an old
+// link to /story/foundations-forest--x is rewritten to /story/forest_foundations-forest--x.
 let manager = readFileSync(dir + '/index.html', 'utf8');
-manager = manager.replace('<head>', '<head>\n' + toKit(''));
+if (manager.split("window['REFS'] = {}").length !== 2) throw new Error("window['REFS'] slot not found exactly once");
+manager = manager.replace("window['REFS'] = {}", "window['REFS'] = { forest: { id: 'forest', title: 'Forest theme (SSB dark)', url: new URL('./forest-kit', location.href).href.replace(/\\/$/, '') } }");
+manager = manager.replace('<head>', `<head>
+<script>
+(function () {
+  var q = location.search;
+  if (/path=\\/(?:story|docs)\\/foundations-forest--/.test(q)) location.replace(location.pathname + q.replace(/(path=\\/(?:story|docs)\\/)(foundations-forest--)/, '$1forest_$2') + location.hash);
+})();
+</script>`);
 writeFileSync(dir + '/index.html', manager);
 console.log('patched', iframeJs, '+ iframe.html + index.html + forest/forest.css (' + css.length + ' chars)');

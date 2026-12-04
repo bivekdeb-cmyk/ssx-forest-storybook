@@ -4,8 +4,10 @@ The live review link serves an exact copy of the ssx-ui staging Storybook with o
 **Palette: Default / Forest** toolbar item. With Palette = Forest (and Brand SSB, Theme Dark) every page
 loads Forest's CSS; with Default nothing of Forest is loaded, so the page is exactly staging.
 
-Only two of staging's files change (`iframe.html` gets the switch script; the preview bundle gets the toolbar
-item), plus a new `forest/forest.css` built from `docs/forest/`.
+Three of staging's files change: `iframe.html` gets the switch script, the preview bundle gets the toolbar
+item, and `index.html` lists the Forest-only Storybook (`./forest-kit/`) in `window['REFS']`, so its five
+stories appear in the same sidebar under "Forest theme (SSB dark)" (Storybook composition). Plus a new
+`forest/forest.css` built from `docs/forest/`.
 
 Refresh it when staging changes (from the repo root):
 

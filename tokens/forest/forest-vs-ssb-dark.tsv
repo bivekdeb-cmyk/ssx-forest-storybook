@@ -75,6 +75,6 @@ field.placeholder	{color.neutral.dark.10}	{color.forest.dark.10}
 onImage.ink	{color.onImage}	{color.forest.dark.12}
 onImage.inkSecondary	{color.neutral.light.7}	{color.forest.dark.inkOnImageSecondary}
 onImage.wash.bgHover	{color.neutral.light.10}	{color.neutral.light.11}
-glass.surface	{color.glass.page.dark.rest}	{color.forest.dark.glass.rest}
-glass.surfaceHover	{color.glass.page.dark.hover}	{color.forest.dark.glass.hover}
-glass.surfaceActive	{color.glass.page.dark.active}	{color.forest.dark.glass.active}
+glass.surface	{color.glass.page.dark.rest}	{color.glass.page.forest.rest}
+glass.surfaceHover	{color.glass.page.dark.hover}	{color.glass.page.forest.hover}
+glass.surfaceActive	{color.glass.page.dark.active}	{color.glass.page.forest.active}

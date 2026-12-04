@@ -1,75 +1,86 @@
 /* ─────────────────────────────────────────────────────────────────────────────────────────────────────
-   The code changes Forest needs in the design system, besides tokens. Three, all additive: in SST and
-   SSB every one resolves to exactly what renders today.
-     1. Type: the type utilities in src/styles/theme.css set size, line height, tracking and weight, but
-        not the face. Two lines on six utilities let the hero, section titles and figures take the serif.
+   The code changes Forest needs in ssx-ui, besides tokens. Four, all additive: in SST and SSB every one
+   resolves to exactly what renders today.
+     1. Type: the type utilities set size, line height, tracking and weight, but not the face. Add the face
+        and the optical size to type-hero, type-display and type-billboard-*; and let Heading's display size
+        take it (Heading's base recipe has font-sans, which would otherwise win in the Tailwind build).
      2. Colours: two new semantic colours (content.eyebrow, content.tertiary) mapped to utilities, and
         CardEyebrow / Heading's eyebrow on content.eyebrow.
-     3. Button: the secondary variant's outline and hover on three new tokens, instead of border-current.
+     3. Button: the secondary variant's outline and hover fill on three new tokens, instead of border-current.
+     4. base.css: bold inside running text capped at the medium weight in Forest (see forest.css).
 
-   Below: each change, and the same thing in plain CSS for the check page and the review Storybook.
-   In theme.css the type utilities stay `@utility type-…`; here they are written as classes.
+   Below each change, the same thing in plain CSS for the Storybook stand-in (forest.styles.ts). Every plain
+   rule is scoped to [data-palette='forest'], so it does nothing anywhere else, even when the stylesheet stays
+   on the page after a Forest story.
    ───────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-.type-hero {
-  font-family: var(--type-hero-family, var(--font-family-sans)); /* new */
-  font-variation-settings: var(--type-serif-variation, normal); /* new */
-  font-size: var(--type-hero-size);
-  line-height: var(--type-hero-lh);
-  letter-spacing: var(--type-hero-tracking);
-  font-weight: var(--type-hero-weight);
+/* ── 1. Type ───────────────────────────────────────────────────────────────────────────────────────────
+   theme.css, the six utilities: add two lines each (all other lines unchanged):
+     @utility type-hero {
+       font-family: var(--type-hero-family, var(--font-family-sans));
+       font-variation-settings: var(--type-serif-variation, normal);
+       …
+     }
+     the same with --type-display-family on type-display, and --type-billboard-family on type-billboard-sm,
+     -md, -lg and -xl.
+   Heading.tsx: its base recipe has `font-sans`, a single-property utility that sorts AFTER the type-*
+   utilities in the Tailwind build, so it would beat the new font-family. Either drop `font-sans` from
+   headingVariants' base (base.css already sets the body to --font-family-sans), or add "font-family" to cn's
+   conflict group for type-hero, type-display and type-billboard-* (and update cn.test.ts). Then check in the
+   built CSS that a <Heading size="display"> computes font-family from --type-display-family.
+   Only Forest sets the three -family tokens and --type-serif-variation, so elsewhere the fallbacks give
+   today's sans and no variation. */
+[data-palette='forest'] .type-hero {
+  font-family: var(--type-hero-family, var(--font-family-sans));
+  font-variation-settings: var(--type-serif-variation, normal);
 }
-.type-display {
-  font-family: var(--type-display-family, var(--font-family-sans)); /* new */
-  font-variation-settings: var(--type-serif-variation, normal); /* new */
-  font-size: var(--type-display-size);
-  line-height: var(--type-display-lh);
-  letter-spacing: var(--type-display-tracking);
-  font-weight: var(--type-display-weight);
+[data-palette='forest'] .type-display {
+  font-family: var(--type-display-family, var(--font-family-sans));
+  font-variation-settings: var(--type-serif-variation, normal);
 }
-.type-billboard-sm,
-.type-billboard-md,
-.type-billboard-lg,
-.type-billboard-xl {
-  font-family: var(--type-billboard-family, var(--font-family-sans)); /* new */
-  font-variation-settings: var(--type-serif-variation, normal); /* new */
+[data-palette='forest'] :is(.type-billboard-sm, .type-billboard-md, .type-billboard-lg, .type-billboard-xl) {
+  font-family: var(--type-billboard-family, var(--font-family-sans));
+  font-variation-settings: var(--type-serif-variation, normal);
 }
 
-/* ── Two new semantic colours: content.eyebrow and content.tertiary ─────────────────────────────────
-   Both are new names in every semantic set: the four existing themes and Forest's two (forest.semantic.json). In sst-light, sst-dark, ssb-light
-   and ssb-dark they alias the same primitive as content.secondary, so nothing changes there; in Forest,
-   content.eyebrow is the accent (V4 sets every eyebrow mint) and content.tertiary is V4's third ink.
-     1. theme.css, in @theme inline:
-          --color-content-eyebrow: var(--content-eyebrow, var(--content-secondary));
-          --color-content-tertiary: var(--content-tertiary, var(--content-secondary));
-        (the fallbacks only matter until generate_semantic.py emits the two names in every theme)
-     2. CardEyebrow and Heading's eyebrow size: text-content-secondary → text-content-eyebrow
-   The rule below does step 2 in plain CSS, for the check page and the review Storybook. */
-[data-slot='card-eyebrow'],
-[data-slot='heading'].type-eyebrow {
+/* ── 2. Two new semantic colours: content.eyebrow and content.tertiary ─────────────────────────────────
+   Both are new names in every semantic set: the four existing themes and Forest's two. In the four
+   existing themes they alias the same primitive as content.secondary (neutral.light.11 / neutral.dark.11),
+   so nothing changes there; in Forest, content.eyebrow is the accent and content.tertiary is V4's third ink.
+     theme.css, in @theme inline:
+       --color-content-eyebrow: var(--content-eyebrow);
+       --color-content-tertiary: var(--content-tertiary);
+     CardEyebrow and Heading's eyebrow size: text-content-secondary → text-content-eyebrow
+     (their on-image and disabled colours stay as they are; they come later in the recipe and still win). */
+[data-palette='forest'] :is([data-slot='card-eyebrow'], [data-slot='heading'].type-eyebrow):not([data-surface-ink] *, :disabled *, [aria-disabled='true'] *) {
   color: var(--content-eyebrow, var(--content-secondary));
 }
 
-/* ── Secondary button: outline and hover on tokens ──────────────────────────────────────────────────
+/* ── 3. Secondary button: outline and hover fill on tokens ─────────────────────────────────────────────
    Button.tsx, the secondary variant, today: "border-current bg-action-secondary text-action-secondary-fg"
-   (the outline is the label colour, and there is no fill on hover). Change:
+   (the outline is the label colour; on hover the fill stays bg-action-secondary). Change:
      1. "border-current"  →  "border-action-secondary-edge"
      2. add  "idle:hover:border-action-secondary-edge-hover idle:hover:bg-action-secondary-fill-hover"
-        (keep every existing well / button-group / on-image rule as it is; they come after and still win)
-     3. theme.css, in @theme inline:
-          --color-action-secondary-edge: var(--action-secondary-edge, currentColor);
-          --color-action-secondary-edge-hover: var(--action-secondary-edge-hover, currentColor);
-          --color-action-secondary-fill-hover: var(--action-secondary-fill-hover, transparent);
-   In sst-light, sst-dark, ssb-light and ssb-dark the three tokens alias action.secondary.fg, action.secondary.fg
-   and color.transparent: the outline stays the label colour and there is still no hover fill. In Forest they
-   are V4's outline: the first ink at 40%, 70% hovered, with an 8% fill.
-   The rules below do the same in plain CSS. They leave alone what the component already styles its own
-   way: focus, invalid and disabled edges, a button in a ButtonGroup (the seam), a button over a photo
-   (data-surface-ink), and the icon well's hover. */
-[data-slot='button'][data-variant='secondary']:not(:disabled, [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *) {
+     3. add, for a button over a photo (the recipe has no on-image border rule today; its outline is
+        border-current following the on-image ink):
+          "in-data-[surface-ink]:border-current in-data-[surface-ink]:idle:hover:border-current
+           in-data-[surface-ink]:idle:hover:bg-transparent"
+        (these sort after the idle:hover rules at equal specificity, so they win; the well and ButtonGroup
+        rules also still sort after and win; checked in a Tailwind 4.3 compile)
+     4. theme.css, in @theme inline:
+          --color-action-secondary-edge: var(--action-secondary-edge);
+          --color-action-secondary-edge-hover: var(--action-secondary-edge-hover);
+          --color-action-secondary-fill-hover: var(--action-secondary-fill-hover);
+   In the four existing themes: edge and edgeHover alias the same primitive as action.secondary.fg
+   (neutral.light.12 / neutral.dark.12) and fillHover the same as action.secondary.bg (neutral.light.1 /
+   neutral.dark.3), so the outline, the hover and the fill are exactly today's. In Forest: V4's outline, the
+   first ink at 40%, 70% hovered, with an 8% fill. */
+[data-palette='forest'] [data-slot='button'][data-variant='secondary']:not(:disabled, [data-loading], [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon']):is(:hover, :active)) {
   border-color: var(--action-secondary-edge, currentColor);
 }
-[data-slot='button'][data-variant='secondary']:not(:disabled, [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon'])):hover {
-  border-color: var(--action-secondary-edge-hover, currentColor);
-  background-color: var(--action-secondary-fill-hover, transparent);
+@media (hover: hover) {
+  [data-palette='forest'] [data-slot='button'][data-variant='secondary']:not(:disabled, [data-loading], [aria-invalid='true'], :focus-visible, [data-slot='button-group'] *, [data-surface-ink] *, :has(> [data-slot='button-icon'])):hover {
+    border-color: var(--action-secondary-edge-hover, currentColor);
+    background-color: var(--action-secondary-fill-hover, var(--action-secondary-bg));
+  }
 }

@@ -13,14 +13,14 @@
 // React in scope: the design system compiles JSX the classic way (React.createElement, for React 16)
 import * as React from 'react';
 import type { Decorator } from '@storybook/react-vite';
-import { ensureForestCss } from '../src/foundations/forest.styles'; // delete once Forest is in the token build
+import { ensureForestCss } from './forest/forest.styles'; // delete once Forest is in the token build
 
 export const paletteGlobalType = {
   palette: {
     description: 'Palette (Forest: SSB dark only)',
     toolbar: {
       title: 'Palette',
-      icon: 'paintbrush',
+      icon: 'contrast',
       items: [
         { value: 'default', title: 'Default' },
         { value: 'forest', title: 'Forest (SSB dark)' },
@@ -38,6 +38,10 @@ function PaletteOnHtml({ on, children }: { on: boolean; children: React.ReactNod
       ensureForestCss(); // delete once Forest is in the token build
       html.dataset.palette = 'forest';
     } else delete html.dataset.palette;
+    // leaving the page (e.g. for an MDX doc) takes Forest off with it
+    return () => {
+      delete html.dataset.palette;
+    };
   }, [on]);
   return <>{children}</>;
 }

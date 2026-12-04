@@ -12,10 +12,11 @@
  * wrapper: dropdowns, menus and dialogs render at the end of <body> and would miss a wrapper. The decorator
  * below does that for each story and puts <html> back when you leave it.
  *
- * Until Forest is in the token build, the story injects Forest's CSS itself (forest.styles.ts, generated
- * from docs/forest/). It is a TypeScript string rather than a .css import, so this file compiles under any
- * tsconfig and needs nothing else in the repo. Once tokens.generated.css carries Forest and theme.css the
- * utility changes, delete forest.styles.ts and the two lines marked below.
+ * Until Forest is in the token build, the story loads Forest's CSS itself (.storybook/forest/forest.styles.ts,
+ * generated from docs/forest/). It is a TypeScript string rather than a .css import, so this file compiles
+ * under any tsconfig and needs nothing else in the repo; every rule in it is scoped to data-palette="forest",
+ * so it does nothing to other stories. Once tokens.generated.css carries Forest and theme.css the utility
+ * changes, delete that file and the two lines marked "delete once Forest is in the token build".
  */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 // React in scope: the design system compiles JSX the classic way (React.createElement, for React 16)
@@ -65,7 +66,7 @@ import {
   TabsTrigger,
   Text,
 } from '../index';
-import { ensureForestCss } from './forest.styles'; // delete once Forest is in the token build
+import { ensureForestCss } from '../../.storybook/forest/forest.styles'; // delete once Forest is in the token build
 
 /* ── Forest on <html> for the length of a story ─────────────────────────────────────────────────── */
 const ATTRS = { brand: 'ssb', theme: 'dark', palette: 'forest' } as const;
@@ -95,7 +96,6 @@ const meta = {
   title: 'Foundations/Forest',
   // No generated docs page: it would mount all five stories at once, and each sets <html> for itself.
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen' },
   // Forest is SSB dark only: pin the toolbar so the story never renders on another brand or theme.
   // `palette` keeps the Palette toolbar item (preview-palette.tsx) from switching Forest back off.
   globals: { brand: 'ssb', theme: 'dark', palette: 'forest' },

@@ -12,11 +12,18 @@ There are two stages:
 
 ## What is already verified
 
-- The system's own 70 contrast pairings for SSB dark pass on `ssb-forest` and on `ssb-forest-band`.
+- The system's own 70 contrast pairings for SSB dark pass on `ssb-forest` and on `ssb-forest-band`, plus 9
+  new pairings for the new tokens (eyebrow and note ink on page, card and hovered card; the secondary outline
+  vs page and card at 3:1; the secondary label on its hover fill). See "Contrast" below for the alpha note.
 - 27 of 27 measured V4 values match exactly: the colours V4 sets, plus what V4 draws for the secondary
   button, card hover, floating edges, eyebrows and note ink.
-- SST and SSB look unchanged. Every new token aliases today's value in those themes. Checked in a browser:
-  SSB dark's secondary button still draws its solid label-colour outline and no hover fill.
+- SST and SSB look unchanged. Every new token aliases today's value in those themes (table in step 2).
+  Checked in a browser: SSB dark's secondary button still draws its solid label-colour outline and keeps
+  its own fill on hover.
+- Checked in an ssx-ui-shaped repo: the stage 1 files copy in with no conflicts, a strict typecheck
+  (strict, noUnused*, verbatimModuleSyntax, noUncheckedSideEffectImports, classic JSX) and
+  `build-storybook` pass, and every Forest story renders. The live staging Storybook was also mirrored and
+  every one of its 112 component groups checked in Forest: no SSB greys left, nothing above weight 500.
 
 ## Stage 1: copy the files in
 
@@ -26,11 +33,13 @@ Every file is new in ssx-ui, so copying by path cannot conflict. In the ssx-ui r
 git remote add forest https://github.com/bivekdeb-cmyk/ssx-forest-storybook.git
 git fetch forest
 git checkout -b feat/forest-theme
-git checkout forest/main -- react/src/foundations/Forest.stories.tsx react/src/foundations/forest.styles.ts react/.storybook/preview-palette.tsx tokens/forest docs/forest
+git checkout forest/main -- react/src/foundations/Forest.stories.tsx react/.storybook/forest react/.storybook/preview-palette.tsx tokens/forest docs/forest
 ```
 
-That is all stage 1 needs. Storybook now shows **Foundations / Forest**. The story injects Forest's CSS
-itself (from `forest.styles.ts`), loads Source Serif 4, and pins the toolbar to SSB dark.
+That is all stage 1 needs. Storybook now shows **Foundations / Forest**. The story loads Forest's CSS
+itself (from `react/.storybook/forest/forest.styles.ts`, Storybook-only, never in the package), loads Source
+Serif 4, and pins the toolbar to SSB dark. Every rule in that CSS is scoped to `data-palette="forest"`, so it
+does nothing to other stories even after you have visited Forest.
 
 ### Optional: the Palette toolbar item
 
@@ -46,34 +55,47 @@ To view every page (Colour, Type, each component) in Forest, not only Foundation
 4. Append `withPalette` at the **end** of `decorators`, so the existing Brand/Theme decorator keeps setting
    `data-brand` and `data-theme` as it does today.
 
-The decorator sets `data-palette="forest"` on `<html>` only when the globals `brand` is `ssb` and `theme`
-is `dark`. Those names must match the existing toolbar's.
+The decorator loads Forest's CSS and sets `data-palette="forest"` on `<html>` only when the globals
+`brand` is `ssb` and `theme` is `dark` (the names the live Storybook uses), and takes it off again when you
+leave the page.
 
 ## Stage 2: make Forest real in the package
 
 ### 1. Colour primitives
 
-Add `color.forest.dark.*` from `tokens/forest/forest.primitives.json` to the colour primitive sources in
-`tokens/`. It is a ramp (steps 1 to 12, `bandActive`) plus named steps (`mint`, `line`, `lineStrong`,
-`lineBand`, `outline`, `outlineHover`, `wash`, `washActive`, `inkOnImageSecondary`, `glass.*`).
+Add the primitives in `tokens/forest/forest.primitives.json` to the colour primitive sources in `tokens/`:
+
+- `color.forest.dark.*`: a ramp (steps 1 to 12, `bandActive`) plus named steps (`mint`, `line`, `lineStrong`,
+  `lineBand`, `outline`, `outlineHover`, `wash`, `washActive`, `inkOnImageSecondary`).
+- `color.glass.page.forest.{rest,hover,active}`: beside `glass.page.light` and `glass.page.dark`, so the
+  GLASS gate checks them.
 
 ### 2. Semantic colours
 
-In `scripts/generate_semantic.py`:
+The semantic file is generated, so the change is in `scripts/generate_semantic.py`.
+`tokens/forest/forest.semantic.json` is the fixture its output should equal, not a source file to drop in.
 
-1. Add two themes to the theme table, `ssb-forest` and `ssb-forest-band`, with the aliases in
-   `tokens/forest/forest.semantic.json`. `tokens/forest/forest-vs-ssb-dark.tsv` lists every token whose
-   alias differs from `ssb-dark`.
+1. Add two themes to the theme table, `ssb-forest` and `ssb-forest-band`: start from `ssb-dark`, swap
+   `neutral.dark.N` for `forest.dark.N`, then apply the overrides (every token in the fixture whose
+   description starts `FOREST:`). `tokens/forest/forest-vs-ssb-dark.tsv` lists every token whose alias
+   differs from `ssb-dark`.
 2. Add 5 new names to all four existing themes (`sst-light`, `sst-dark`, `ssb-light`, `ssb-dark`), aliased
    so nothing changes there:
 
-   | New token | Alias in the four existing themes |
-   | --- | --- |
-   | `content.tertiary` | the same primitive as `content.secondary` |
-   | `content.eyebrow` | the same primitive as `content.secondary` |
-   | `action.secondary.edge` | the same primitive as `action.secondary.fg` |
-   | `action.secondary.edgeHover` | the same primitive as `action.secondary.fg` |
-   | `action.secondary.fillHover` | `color.transparent` |
+   | New token | sst-light, ssb-light | sst-dark, ssb-dark | Why |
+   | --- | --- | --- | --- |
+   | `content.eyebrow` | `{color.neutral.light.11}` | `{color.neutral.dark.11}` | as `content.secondary` today |
+   | `content.tertiary` | `{color.neutral.light.11}` | `{color.neutral.dark.11}` | as `content.secondary` today |
+   | `action.secondary.edge` | `{color.neutral.light.12}` | `{color.neutral.dark.12}` | as `action.secondary.fg` (today's border-current) |
+   | `action.secondary.edgeHover` | `{color.neutral.light.12}` | `{color.neutral.dark.12}` | as above |
+   | `action.secondary.fillHover` | `{color.neutral.light.1}` | `{color.neutral.dark.3}` | as `action.secondary.bg` (today the hover keeps its fill) |
+
+   The same table is in the fixture's `$extensions["ssx.newNamesInExistingThemes"]`.
+
+3. Contrast: Forest is the first theme with see-through colours on gated pairings (the hairlines, the 40%
+   outline, the washes, a transparent secondary fill). Make sure build.py's contrast gate composites an alpha
+   foreground over its background, and a transparent background over `surface.page`, before measuring.
+   Add the 9 pairings for the new tokens listed under "What is already verified".
 
 ### 3. The build
 
@@ -103,10 +125,14 @@ tracking, weight), plus two new keys the build must handle:
 - `family` on a role: emit `font-family` for that role (`--type-hero-family` and so on).
 - `$extensions["ssx.fluid"]` (`from`, `to`): emit `clamp()` between the mobile and desktop sizes.
 
-It also adds `font.family.serif`, `font.weight.serifTitle` (370) and `font.opticalSize.serif` (56).
+It also adds `font.family.serif` (→ `--font-family-serif`), `font.weight.serifTitle` (370, written as a
+literal in the roles), `type.serifVariation` (`'opsz' 56` → `--type-serif-variation`), and overrides
+`font.weight.semibold` and `font.weight.bold` to 500 under Forest (there is no extrabold or black in the
+system). The billboard rungs keep their sizes; only face, weight, leading and tracking change.
 
-It declares five exceptions to the system's type rules, so the lint reports them as declared instead of
-failing:
+It declares five exceptions to the system's type rules in `$extensions["ssx.declaredExceptions"]`; move them
+beside build.py's other declared exceptions (like `ALLOWED_HOVER_FAILS`) so the lint reports them as declared
+instead of failing:
 
 1. `fluidRoles`: hero, display, h3 and bodyLg scale smoothly from 390px to 1312px.
 2. `heroAboveProductCap`: hero is 34px on phones and 56px on desktop.
@@ -122,17 +148,27 @@ Each one is written out, with its reasons, in `docs/forest/theme-utilities.css`.
 
 1. `src/styles/theme.css`, type utilities: add `font-family` and `font-variation-settings` to
    `type-hero`, `type-display` and `type-billboard-*`. They fall back to the sans and `normal`, so other
-   themes are unchanged.
+   themes are unchanged. **And `Heading`:** its base recipe has `font-sans`, which sorts after the type
+   utilities in the Tailwind build and would keep section titles in the sans. Drop `font-sans` from
+   `headingVariants`' base (base.css already sets the body to the sans), or add `font-family` to cn's
+   conflict group for those roles. Then check in the built CSS that `<Heading size="display">` takes the serif.
 2. `src/styles/theme.css`, `@theme inline`: colour utilities for the 5 new tokens
    (`--color-content-eyebrow`, `--color-content-tertiary`, `--color-action-secondary-edge`,
    `--color-action-secondary-edge-hover`, `--color-action-secondary-fill-hover`).
-3. `CardEyebrow` and `Heading`'s eyebrow size: `text-content-secondary` → `text-content-eyebrow`.
-4. `Button`, secondary variant: `border-current` → `border-action-secondary-edge`, and add
-   `idle:hover:border-action-secondary-edge-hover idle:hover:bg-action-secondary-fill-hover`. Keep every
-   existing well, button-group and on-image rule as it is.
-5. `base.css`:
+3. `CardEyebrow` and `Heading`'s eyebrow size: `text-content-secondary` → `text-content-eyebrow` (their
+   on-image and disabled colours come later in the recipe and still win).
+4. `Button`, secondary variant: `border-current` → `border-action-secondary-edge`; add
+   `idle:hover:border-action-secondary-edge-hover idle:hover:bg-action-secondary-fill-hover`; and, because
+   the recipe has no on-image border rule today, add
+   `in-data-[surface-ink]:border-current in-data-[surface-ink]:idle:hover:border-current in-data-[surface-ink]:idle:hover:bg-transparent`
+   so a secondary button over a photo keeps its outline in the photo's ink. Keep every existing well and
+   button-group rule as it is (they sort after and still win).
+5. `base.css` (bold inside running text, e.g. Storyblok rich text, at the medium weight in Forest):
    ```css
-   [data-palette='forest'] :is(strong, b) { font-weight: var(--font-weight-semibold) }
+   [data-brand='ssb'][data-theme='dark'][data-palette='forest'] :is(strong, b),
+   [data-palette='forest'] [data-brand='ssb'][data-theme='dark'] :is(strong, b) {
+     font-weight: var(--font-weight-semibold);
+   }
    ```
 6. `fonts.css`: add Source Serif 4 (variable, with the `opsz` axis, upright only; SIL Open Font Licence).
 
@@ -140,11 +176,11 @@ Each one is written out, with its reasons, in `docs/forest/theme-utilities.css`.
 
 Once the build emits Forest and `theme.css` carries the changes:
 
-1. Delete `react/src/foundations/forest.styles.ts` and `docs/forest/build-forest-styles.mjs`.
+1. Delete `react/.storybook/forest/` and `docs/forest/build-forest-styles.mjs`.
 2. Delete the two marked calls to `ensureForestCss()`, each with its import: one in
-   `react/src/foundations/Forest.stories.tsx`, one in `react/.storybook/preview-palette.tsx` (both are
-   marked "delete once Forest is in the token build"). That function also loads Source Serif 4 from
-   Google Fonts, which `fonts.css` takes over in step 5.
+   `react/src/foundations/Forest.stories.tsx`, one in `react/.storybook/preview-palette.tsx` (both marked
+   "delete once Forest is in the token build"). That function also loads Source Serif 4 from Google Fonts,
+   which `fonts.css` takes over in step 5.
 
 ### 7. Release
 

@@ -1,30 +1,32 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Forest type: the UG page's V4 type, exactly. Same composite-role format as the non-colour primitives' type group (mobile / desktop, each with size, leading, tracking, weight), applied only under Forest. Roles not listed keep the system's values. V4 departs from five of the system's type rules; each is a DECLARED EXCEPTION below (the same mechanism the contrast audit uses), so the lint reports them as declared rather than failing. Two keys are new: `family` on a role (which font.family it uses) and `$extensions.ssx.fluid` (scale smoothly between two widths instead of one step at 672px); build.py needs to emit both (font-family on the role, and clamp() for fluid roles; the resulting CSS is in forest.css).",
-  "declaredExceptions": {
-    "$description": "Forest only. Every one keeps V4, the reviewed design, pixel for pixel. Decided 2026-12-04.",
-    "fluidRoles": "hero, display, h3 and bodyLg scale smoothly from 390px to 1312px wide (V4), instead of the system's one step at 672px",
-    "heroAboveProductCap": "hero is 34px on phones and 56px on desktop, above the product cap (28 / 48): Forest is a marketing theme, and billboard already extends the scale for marketing",
-    "body15": "body is 15px, not the system's 16px at every width (V4). Inputs keep their own 16px floor (field text), so iOS does not zoom.",
-    "offScaleValues": "weight 370 (serif section titles), tracking -0.012em and 0.1em, leadings 1.05, 1.12, 1.3, 1.4 and 1.45: V4's values, added below as named Forest steps",
-    "weightCap500": "no weight above 500 anywhere (the system allows semibold 600 on headings): V4's rule"
+  "$description": "Forest type: the UG page's V4 type, exactly. Same composite-role format as the non-colour primitives' type group (mobile / desktop, each with size, leading, tracking, weight), applied only under Forest; roles not listed keep the system's values. New keys build.py needs to emit: a role's `family` (→ --type-<role>-family), `$extensions[\"ssx.fluid\"]` on a role (→ clamp() between the two widths instead of one step at 672px), and type.serifVariation (→ --type-serif-variation). The expected CSS is the type part of docs/forest/forest.css.",
+  "$extensions": {
+    "ssx.declaredExceptions": {
+      "$description": "Forest only, decided 2026-12-04; each keeps V4, the reviewed design. These belong beside build.py's other declared exceptions (like ALLOWED_HOVER_FAILS), so the type lint reports them as declared rather than failing.",
+      "fluidRoles": "hero, display, h3 and bodyLg scale smoothly from 390px to 1312px wide (V4), instead of the system's one step at 672px",
+      "heroAboveProductCap": "hero is 34px on phones and 56px on desktop, above the product cap (28 / 48): Forest is a marketing theme, and billboard already extends the scale for marketing",
+      "body15": "body is 15px, not the system's 16px at every width (V4). Inputs keep their own 16px floor (field text), so iOS does not zoom.",
+      "offScaleValues": "V4's values that are not on the system's scales: weight 370 (font.weight.serifTitle below), tracking -0.012em and 0.1em, leadings 1.05, 1.12, 1.3, 1.4 and 1.45 (written as literals in the roles below)",
+      "weightCap500": "no weight above 500 anywhere (the system allows semibold 600 on headings): V4's rule; font.weight.semibold and font.weight.bold are overridden to 500 under Forest"
+    }
   },
   "font": {
     "family": {
       "serif": {
         "$type": "fontFamily",
         "$value": ["Source Serif 4", "Georgia", "Times New Roman", "serif"],
-        "$description": "NEW. Forest's headline face: the hero, section titles, big figures, the footer's closing line. Variable, with its optical-size axis; upright only. Google Fonts, SIL Open Font Licence. Ship it in fonts.css beside Plus Jakarta Sans."
+        "$description": "NEW (→ --font-family-serif, on :root). Forest's headline face: the hero, section titles, big figures, the footer's closing line. Variable, with its optical-size axis; upright only. Google Fonts, SIL Open Font Licence. Ship it in fonts.css beside Plus Jakarta Sans."
       }
     },
     "weight": {
-      "serifTitle": { "$type": "fontWeight", "$value": 370, "$description": "NEW, Forest only. Section titles and the closing line in the serif: lighter than 400, because at opsz 56 the 400 cut reads heavier than the hero beside it (V4)." }
-    },
-    "opticalSize": {
-      "serif": { "$type": "number", "$value": 56, "$description": "NEW, Forest only. One optical cut for every serif size (font-variation-settings 'opsz' 56). Left automatic, Source Serif draws 28-44px titles with heavier strokes than the 56px hero, and the two read as different weights (V4)." }
+      "serifTitle": { "$type": "fontWeight", "$value": 370, "$description": "NEW, Forest only. Section titles and the closing line in the serif: lighter than 400, because at opsz 56 the 400 cut reads heavier than the hero beside it (V4)." },
+      "semibold": { "$type": "fontWeight", "$value": 500, "$description": "FOREST override of the system's 600 (→ --font-weight-semibold under Forest): nothing above medium (declared exception weightCap500)." },
+      "bold": { "$type": "fontWeight", "$value": 500, "$description": "FOREST override of the system's 700 (→ --font-weight-bold under Forest)." }
     }
   },
   "type": {
+    "serifVariation": { "$type": "string", "$value": "'opsz' 56", "$description": "NEW, Forest only (→ --type-serif-variation, read as font-variation-settings by the serif roles). One optical cut for every serif size: left automatic, Source Serif draws 28-44px titles with heavier strokes than the 56px hero, and the two read as different weights (V4)." },
     "hero": {
       "$description": "One per page. Serif, 400, fluid 34 → 56px.",
       "family": "{font.family.serif}",
@@ -33,16 +35,19 @@
       "$extensions": { "ssx.fluid": { "from": "390px", "to": "1312px" } }
     },
     "display": {
-      "$description": "Section titles. Serif, 370, fluid 28 → 44px.",
+      "$description": "Section titles. Serif, 370 (font.weight.serifTitle), fluid 28 → 44px.",
       "family": "{font.family.serif}",
-      "mobile": { "size": "28px", "leading": 1.12, "tracking": "-0.012em", "weight": "{font.weight.serifTitle}" },
-      "desktop": { "size": "44px", "leading": 1.12, "tracking": "-0.012em", "weight": "{font.weight.serifTitle}" },
+      "mobile": { "size": "28px", "leading": 1.12, "tracking": "-0.012em", "weight": 370 },
+      "desktop": { "size": "44px", "leading": 1.12, "tracking": "-0.012em", "weight": 370 },
       "$extensions": { "ssx.fluid": { "from": "390px", "to": "1312px" } }
     },
     "billboard": {
-      "$description": "Big figures (stats, the fund). Serif, 400; every rung keeps the system's size, only the face, weight, leading and tracking change.",
+      "$description": "Big figures (stats, the fund). Serif, 400; every rung keeps the system's size, only the face, weight, leading and tracking change (sizes omitted = unchanged).",
       "family": "{font.family.serif}",
-      "all": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 }
+      "sm": { "mobile": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 }, "desktop": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 } },
+      "md": { "mobile": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 }, "desktop": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 } },
+      "lg": { "mobile": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 }, "desktop": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 } },
+      "xl": { "mobile": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 }, "desktop": { "leading": 1.05, "tracking": "-0.02em", "weight": 400 } }
     },
     "h1": { "$description": "Sub-headings stay in the sans (V4 uses the serif only for hero, titles and figures; inside dialogs and cards a serif would compete with the section title). Weight capped.", "mobile": { "weight": 500 }, "desktop": { "weight": 500 } },
     "h2": { "$description": "As h1.", "mobile": { "weight": 500 }, "desktop": { "weight": 500 } },
@@ -62,12 +67,5 @@
     "bodySm": { "$description": "Meta lines, 13px.", "mobile": { "size": "13px", "leading": 1.45, "weight": 400 }, "desktop": { "size": "13px", "leading": 1.45, "weight": 400 } },
     "eyebrow": { "$description": "Kickers: 12px capitals, 500, 0.1em, in content.eyebrow (the accent).", "mobile": { "leading": 1.4, "tracking": "0.1em", "weight": 500 }, "desktop": { "leading": 1.4, "tracking": "0.1em", "weight": 500 } },
     "label": { "$description": "Weight capped.", "mobile": { "weight": 500 }, "desktop": { "weight": 500 } }
-  },
-  "weightCap": {
-    "$description": "Forest re-points the heavy weight tokens at medium, so nothing renders above 500 (declared exception weightCap500). Bold inside running text (<strong>, <b>, e.g. Storyblok rich text) follows it, through base.css.",
-    "semibold": { "$type": "fontWeight", "$value": 500 },
-    "bold": { "$type": "fontWeight", "$value": 500 },
-    "extrabold": { "$type": "fontWeight", "$value": 500 },
-    "black": { "$type": "fontWeight", "$value": 500 }
   }
 }

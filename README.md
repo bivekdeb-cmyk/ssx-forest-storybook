@@ -17,7 +17,7 @@ ssx-ui, so copying by path cannot conflict.
 | File here | Where it goes in ssx-ui | Copy in? |
 | --- | --- | --- |
 | `react/src/foundations/Forest.stories.tsx` | same path | Yes |
-| `react/src/foundations/forest.styles.ts` | same path (generated CSS string; delete after stage 2) | Yes |
+| `react/.storybook/forest/forest.styles.ts` | same path (generated, Storybook-only CSS string; delete after stage 2) | Yes |
 | `react/.storybook/preview-palette.tsx` | same path; optionally merged into `react/.storybook/preview.tsx` | Yes |
 | `tokens/forest/forest.primitives.json` | source for the colour primitives (`color.forest.dark.*`) | Yes |
 | `tokens/forest/forest.semantic.json` | source for two new theme keys, `ssb-forest` and `ssb-forest-band` | Yes |
@@ -39,7 +39,7 @@ Check out the files by path instead:
 git remote add forest https://github.com/bivekdeb-cmyk/ssx-forest-storybook.git
 git fetch forest
 git checkout -b feat/forest-theme
-git checkout forest/main -- react/src/foundations/Forest.stories.tsx react/src/foundations/forest.styles.ts react/.storybook/preview-palette.tsx tokens/forest docs/forest
+git checkout forest/main -- react/src/foundations/Forest.stories.tsx react/.storybook/forest react/.storybook/preview-palette.tsx tokens/forest docs/forest
 ```
 
 That is stage 1: Storybook shows Foundations / Forest straight away. Stage 2 makes Forest part of the

@@ -93,11 +93,15 @@
         "inkOnImageSecondary": {
           "$value": "#EDEAE0CC",
           "$description": "secondary text over a photo: the first ink at 80% (V4)"
-        },
-        "glass": {
+        }
+      }
+    },
+    "glass": {
+      "page": {
+        "forest": {
           "rest": {
             "$value": "#163626C2",
-            "$description": "glass over the page, at rest: step 5 at 76%, the same alpha as ssb-dark's glass"
+            "$description": "glass over a Forest page, at rest: forest.dark.5 at 76%, the same alpha as glass.page.dark.rest (beside it in the system's glass family, so the GLASS gate checks it)"
           },
           "hover": {
             "$value": "#163626D6",

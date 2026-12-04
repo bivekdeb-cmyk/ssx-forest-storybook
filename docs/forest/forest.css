@@ -176,8 +176,6 @@
   /* no weight above 500 */
   --font-weight-semibold: 500;
   --font-weight-bold: 500;
-  --font-weight-extrabold: 500;
-  --font-weight-black: 500;
   --type-label-weight: 500;
 
   /* fluid from 390px to 1312px wide */
@@ -188,7 +186,7 @@
   --type-display-size: clamp(1.75rem, 1.327rem + 1.735vw, 2.75rem); /* 28 → 44 */
   --type-display-lh: 1.12;
   --type-display-tracking: -0.012em;
-  --type-display-weight: 370;
+  --type-display-weight: 370; /* font.weight.serifTitle (370) */
   --type-billboard-sm-weight: 400;
   --type-billboard-sm-lh: 1.05;
   --type-billboard-sm-tracking: -0.02em;
@@ -219,7 +217,8 @@
 
 /* Bold inside running text (<strong>, <b>, e.g. Storyblok rich text) is the browser's 700 by default:
    medium in Forest, like every other weight. In the design system this belongs in base.css. */
-[data-palette='forest'] :is(strong, b) {
+[data-brand='ssb'][data-theme='dark'][data-palette='forest'] :is(strong, b),
+[data-palette='forest'] [data-brand='ssb'][data-theme='dark'] :is(strong, b) {
   font-weight: var(--font-weight-semibold);
 }
 

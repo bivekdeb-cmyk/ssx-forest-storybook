@@ -41,6 +41,18 @@ const script = `<script>
 </script>`;
 let html = readFileSync(dir + '/iframe.html', 'utf8');
 if (html.includes('ssx-forest-css')) throw new Error('already patched');
+// The five Forest-only stories (Foundations / Forest) live in the kit's Storybook at ./forest-kit/, not in this
+// copy of staging. Send any link to them there instead of showing "Couldn't find story".
+const toKit = (file) => `<script>
+(function () {
+  var q = location.search;
+  if (/(?:path=\\/(?:story|docs)\\/|[?&]id=)foundations-forest--/.test(q)) location.replace('./forest-kit/${file}' + q + location.hash);
+})();
+</script>`;
+html = html.replace('<head>', '<head>\n' + toKit('iframe.html'));
 html = html.replace('</head>', script + '\n</head>');
 writeFileSync(dir + '/iframe.html', html);
-console.log('patched', iframeJs, '+ iframe.html + forest/forest.css (' + css.length + ' chars)');
+let manager = readFileSync(dir + '/index.html', 'utf8');
+manager = manager.replace('<head>', '<head>\n' + toKit(''));
+writeFileSync(dir + '/index.html', manager);
+console.log('patched', iframeJs, '+ iframe.html + index.html + forest/forest.css (' + css.length + ' chars)');
